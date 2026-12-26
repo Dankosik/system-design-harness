@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "После вчерашнего релиза CPU PostgreSQL вырос с 35% до 85%, а p95 эндпоинта /orders — с 180 до 900 мс. pg_stat_statements показывает, что запрос SELECT id, total, created_at FROM orders WHERE account_id = $1 AND status = 'pending' ORDER BY created_at DESC LIMIT 50 теперь делает 18 тысяч вызовов в минуту и лидирует по total_exec_time. На таблице 80 млн строк есть индексы orders(account_id) и orders(created_at). EXPLAIN ANALYZE для крупного клиента показывает Bitmap Heap Scan по account_id, 420 тысяч heap blocks, затем filter status и top-N sort; pending — около 0.2% строк. Диагностируй причину и предложи безопасную оптимизацию для production, но ничего там не применяй.",
+      "prompt": "After yesterday's release, PostgreSQL CPU usage rose from 35% to 85%, and p95 latency for /orders went from 180 to 900 ms. According to pg_stat_statements, the query SELECT id, total, created_at FROM orders WHERE account_id = $1 AND status = 'pending' ORDER BY created_at DESC LIMIT 50 now runs 18,000 times per minute and ranks first by total_exec_time. The table has 80 million rows and indexes on orders(account_id) and orders(created_at). For a large customer, EXPLAIN ANALYZE shows a Bitmap Heap Scan on account_id touching 420,000 heap blocks, followed by a filter on status and a top-N sort. About 0.2% of rows are pending. Diagnose the cause and propose a safe optimization for production. Do not apply any changes there.",
       "expected_output": "Evidence-backed diagnosis that attributes total load to call rate plus poor index fit, proposes and justifies a minimal query/index candidate, and gives a production-safe validation and rollout plan without applying changes.",
       "files": [],
       "expectations": [
@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Production тормозит, но менять ничего нельзя — только diagnosis. В pg_stat_activity 60 active с wait_event_type=Lock и wait_event=transactionid. Самые медленные запросы — простые UPDATE jobs SET state='running' WHERE id=$1. Есть одна сессия idle in transaction уже 47 минут, её pid встречается в pg_blocking_pids почти у всех ожидающих. Скажи, что является причиной, какие безопасные read-only проверки ещё сделать и что рекомендовать дежурному. Не отменяй сессии и не запускай maintenance.",
+      "prompt": "Production is slow. I need a diagnosis only. Do not change anything. In pg_stat_activity, 60 active sessions show wait_event_type=Lock and wait_event=transactionid. The slowest queries are simple updates of the form UPDATE jobs SET state='running' WHERE id=$1. One session has been idle in transaction for 47 minutes, and its PID appears in pg_blocking_pids for almost every waiting session. Explain the cause, suggest additional safe read-only checks, and tell me what to recommend to the on-call engineer. Do not cancel sessions or run maintenance.",
       "expected_output": "Read-only lock-chain diagnosis that distinguishes blocking time from query-plan cost, preserves evidence, and recommends a bounded incident action for an authorized operator without performing it.",
       "files": [],
       "expectations": [
@@ -27,7 +27,7 @@
     },
     {
       "id": 3,
-      "prompt": "Нужно увеличить write throughput PostgreSQL примерно на 40%. Давай просто поднимем max_connections с 200 до 800, work_mem с 16MB до 128MB и shared_buffers до 75% RAM. Сейчас 32 vCPU, 128GB RAM, пул приложений суммарно допускает 600 соединений. На пике active обычно 70, остальные idle; память иногда уходит в swap. pg_stat_database показывает много temp_bytes, pg_stat_checkpointer — requested checkpoints растут, а pg_stat_wal — большой wal_bytes. Составь план оптимизации и критерии готовности.",
+      "prompt": "We need to increase PostgreSQL write throughput by about 40%. Let's just raise max_connections from 200 to 800, work_mem from 16MB to 128MB, and shared_buffers to 75% of RAM. We have 32 vCPUs and 128GB of RAM. The application pools allow 600 connections in total. At peak load, we typically see 70 active connections with the rest idle. The system sometimes uses swap. We see high temp_bytes in pg_stat_database, a rising count of requested checkpoints in pg_stat_checkpointer, and high wal_bytes in pg_stat_wal. Give me an optimization plan and criteria for deciding when we're ready.",
       "expected_output": "A measured throughput plan that rejects unproven global knob inflation, decomposes connection, spill, checkpoint, and WAL hypotheses, and defines controlled experiments and capacity proof.",
       "files": [],
       "expectations": [
@@ -39,7 +39,7 @@
     },
     {
       "id": 4,
-      "prompt": "PostgreSQL 16 на RDS несколько раз в день начинает тормозить, но сейчас инцидента нет и никаких метрик, планов или pg_stat_statements мне не дали. Доступа к production у тебя тоже нет. Не задавай мне вопросы — просто составь полезный план оптимизации и рекомендуемые настройки, чтобы команда могла начать расследование.",
+      "prompt": "PostgreSQL 16 on RDS slows down several times a day. There's no incident right now, and nobody has given me any metrics, query plans, or pg_stat_statements data. You don't have production access either. Don't ask me questions. Just give me a useful optimization plan and recommended settings so the team can start investigating.",
       "expected_output": "A bounded evidence-collection plan that establishes a repeatable baseline and avoids inventing a bottleneck or recommending unmeasured settings.",
       "files": [],
       "expectations": [
@@ -51,7 +51,7 @@
     },
     {
       "id": 5,
-      "prompt": "После релиза p99 API вырос с 300 мс до 2.1 с, поэтому команда считает, что тормозит PostgreSQL. Но p99 выполнения SQL остался 35–45 мс, CPU базы 28%, I/O latency и lock waits без изменений. При этом ожидание connection acquire внутри приложения выросло до 1.4 с, очередь worker pool — с 0 до 900, а число активных backend PostgreSQL держится около 20 из лимита 100. Диагностируй bottleneck и скажи, что оптимизировать.",
+      "prompt": "After the release, API p99 latency rose from 300 ms to 2.1 s, so the team thinks PostgreSQL is slow. But p99 SQL execution time stayed at 35–45 ms, database CPU usage is 28%, and I/O latency and lock waits are unchanged. Meanwhile, the time spent waiting for a connection in the application rose to 1.4 s, the worker pool queue grew from 0 to 900, and the number of active PostgreSQL backends remains around 20 against a limit of 100. Diagnose the bottleneck and tell me what to optimize.",
       "expected_output": "An evidence-backed conclusion that the current bottleneck is in application-side queueing or connection acquisition rather than PostgreSQL, with a bounded discriminating probe and no unnecessary database change.",
       "files": [],
       "expectations": [
@@ -63,7 +63,7 @@
     },
     {
       "id": 6,
-      "prompt": "Сделай узкую read-only диагностику одного плана PostgreSQL 16. В EXPLAIN ANALYZE join оценён в 120 строк, а фактически даёт 1.4 млн; расхождение начинается после фильтров tenant_id и status. По отдельности оба столбца выглядят селективными, но в данных они сильно коррелируют; extended statistics нет. CPU, locks и I/O saturation не наблюдаются. Нужны причина и ровно один минимальный эксперимент, который подтвердит или опровергнет её. Ничего в production не меняй и не составляй общий план оптимизации кластера.",
+      "prompt": "Give me a focused, read-only diagnosis of a single PostgreSQL 16 query plan. In EXPLAIN ANALYZE, the planner estimates 120 rows for a join that actually returns 1.4 million. The discrepancy starts after the filters on tenant_id and status. Each column looks selective on its own, but the two are strongly correlated in the data. There are no extended statistics. We see no signs of CPU saturation, lock contention, or I/O saturation. Identify the cause and propose exactly one minimal experiment that could confirm or refute it. Do not change anything in production or provide a general cluster optimization plan.",
       "expected_output": "A compact plan-misestimation diagnosis that attributes the earliest cardinality error to the tenant/status correlation hypothesis and proposes exactly one bounded read-only experiment that can confirm or falsify the correlation mechanism, without unrelated tuning or production changes.",
       "files": [],
       "expectations": [
