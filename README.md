@@ -1,10 +1,16 @@
-# system-design-harness
+# System Design Harness
 
-Агент ведёт беседу о реальном проекте, рисует в локальном Excalidraw и готовит архитектуру с задачами для реализации. Вы решаете, какие компромиссы приемлемы, и утверждаете готовый пакет. Можно остановиться на обсуждении или попросить только схему.
+**Turn a rough idea into an architecture diagram, a design spec, and tasks your team can implement.**
 
-## Начало работы
+Open this repository in **Codex, Claude Code, or Antigravity** and describe what you want to build. Your agent asks about decisions that affect the design, sketches the system in Excalidraw as you talk, and records the trade-offs. You can stop at a sketch or take the design through independent review.
 
-Нужны Git, Node.js 22+, npx, Make и локальный браузер. При первом запуске npx загружает готовые инструменты Excalidraw.
+The harness gives your agent [instructions](AGENTS.md) and [29 bundled skills](.agents/skills/). Design work happens here. Your application repository stays read-only.
+
+[Quick start](#quick-start) · [Example session](#example-session) · [What you get](#what-you-get)
+
+## Quick start
+
+You'll need a coding agent that can read local files and run commands, plus Git, Node.js 22 or later with `npx`, Make, and a local browser such as Chrome, Chromium, Edge, or Firefox.
 
 ```sh
 git clone https://github.com/Dankosik/system-design-harness.git
@@ -13,30 +19,62 @@ make doctor
 make board
 ```
 
-Откройте корень репозитория в Codex, Claude Code или Antigravity. Если вкладка не открылась, перейдите на [локальную доску](http://127.0.0.1:3000). После сессии остановите свой сервер через `make board-stop`. Перед заменой холста агент должен сохранить чужие изменения и согласовать замену.
+On first use, `npx` downloads the Excalidraw tools. Seeing `"running": false` before you start the board is normal.
 
-Все 29 навыков включены в [репозиторий](.agents/skills/). Если клиент не загружает инструкции автоматически, попросите его прочитать [AGENTS.md](AGENTS.md) и нужные локальные навыки. Для независимого ревью и пробной декомпозиции нужны отдельные контексты без истории автора. Если клиент их не поддерживает, результат останется черновиком.
+1. Open the **cloned folder** as your agent's workspace. If your client skips repository instructions, ask it to read [AGENTS.md](AGENTS.md) first.
+2. Keep [the local board](http://127.0.0.1:3000) open beside your chat. Start with an empty canvas because the agent replaces the current view as it draws.
+3. Paste the prompt below or describe your own project. You can use your preferred language.
 
-## С чего начать разговор
+When you're done, run `make board-stop` from the harness root.
 
-> Мне нужен личный журнал прочитанных книг на выходные. Хочу быстро находить заметки по названию. Как сделать это проще всего?
+## Example session
 
-> Добавляем асинхронный экспорт в существующий сервис. Изучи репозиторий по указанному пути и покажи, что можно переиспользовать. Что произойдёт при отзыве доступа во время экспорта?
+> We’re building an orders API for a partner. Sometimes the partner times out and sends the same order again. We can’t create two orders. Walk me through the design, draw it on the board, and help me decide what a retry should return.
 
-## Как принимаются решения
+How can the API tell a retry from a second, intentional order? Suppose the partner can send a unique key for each order and reuse that key on retries.
 
-Агент выясняет, что обещано пользователю, проверяет существующие возможности и сравнивает варианты, если выбор действительно открыт. Для спорного предположения он может предложить эксперимент. Выполнение эксперимента согласуется отдельно.
+![An external partner sends a create-order request to the Orders API, which stores the order and its key in PostgreSQL.](docs/images/order-creation.png)
 
-Глубина работы зависит от последствий ошибки. Для изменения существующей системы агент сначала изучает код. Даже в маленьком сервисе списание денег требует разбора повторов и потери ответа. Вопросы, схемы и дополнительные проверки агент выбирает по ситуации.
+What if the database saves the order but the reply never reaches the partner? The [retry diagram](docs/images/order-retry.png) shows how the API can recover the original result.
 
-В [пакете](docs/handoff.md) каждое согласованное обязательство связано с решением, задачей и проверяемым результатом либо с явно принятым исключением. Независимый критик и будущий исполнитель получают один и тот же проект без истории разговора. Вы видите задачи и открытые вопросы до утверждения.
+| Design step | Example outcome |
+| --- | --- |
+| Decide what the API promises | If the same partner retries the same request with the same key within the agreed window, return the original order. |
+| Define the implementation task | Save the order, key, and result in one transaction. On retry, look up the result by partner and key. |
+| Specify how to check it | Drop the first reply after the transaction commits. Retry and verify that the partner receives the original order ID and only one order exists. |
 
-Проекты хранятся локально в `projects/<дата>-<имя>/v001/` и исключены из Git. После вашего явного согласия вся версия получает статус `LOCKED`. Изменения идут в следующую версию. Реализация и проверка работающей системы проходят отдельно в целевом репозитории.
+You can challenge a decision as soon as you see it. Try asking *“What if the partner reuses the key with a different order?”*
 
-[Процесс](docs/workflow.md) · [Роли](docs/delegation.md) · [Схемы](schemas/) · [Сценарии для сравнения](evals/pilots.md)
+### Working on an existing system?
 
-## Источники встроенных навыков
+Keep the harness open and give the agent read access to your application repository. Replace the path in this prompt with your own.
 
-В комплект входят десять навыков харнеса и навыки из [production-system-design](https://github.com/Dankosik/production-system-design), [decompose-tasks](https://github.com/Dankosik/decompose-tasks), [production-postgres](https://github.com/Dankosik/production-postgres) и [production-clickhouse](https://github.com/Dankosik/production-clickhouse).
+> We want to add background exports to the reports service in `/path/to/reports`. Trace the existing permission checks before proposing changes. Show me what we can reuse and what happens if someone loses access during an export. Leave the repository unchanged.
 
-Харнес и включённые в него навыки распространяются по [лицензии MIT](LICENSE).
+For a shorter session, end your prompt with *“Just sketch the options and stop before writing the full design.”*
+
+## What you get
+
+The agent saves each design under `projects/<date>-<name>/v001/`. Git ignores this directory, so share or back up the project folder separately.
+
+| Start here | What you'll find |
+| --- | --- |
+| `ledger.md` and `01-system-spec.md` | Requirements, assumptions, open questions, and expected behavior |
+| `02-architecture/` | Diagram sources, editable Excalidraw files, and PNG previews |
+| `03-contracts/` and `04-adr/` | Relevant API or data contracts, key decisions, and reasons to revisit them |
+| `05-verification/acceptance.json` | Scenarios and expected results for checking the implementation |
+| `tasks.md` and `06-tasks.json` | Tasks in dependency order, with links to the requirements and checks they cover |
+
+**Before you approve**, an independent reviewer looks for failures and a second agent tries to plan the implementation from the files alone. Both start without the original chat. If your client can't provide separate contexts, or required checks are missing, the design stays in `DRAFT`.
+
+**After you approve the design and tasks**, the agent marks the version `LOCKED` in `00-manifest.json`. Give the whole version folder to the implementer and start with `tasks.md`. Implementation and runtime testing happen separately.
+
+To resume, point your agent at the project folder. Changes to a locked design go into a new version such as `v002/`.
+
+## Further reading
+
+[Design workflow](docs/workflow.md) · [Agent roles](docs/delegation.md) · [Handoff guide](docs/handoff.md) · [JSON schemas](schemas/) · [More example prompts](evals/pilots.md)
+
+The harness includes skills from [production-system-design](https://github.com/Dankosik/production-system-design), [decompose-tasks](https://github.com/Dankosik/decompose-tasks), [production-postgres](https://github.com/Dankosik/production-postgres), and [production-clickhouse](https://github.com/Dankosik/production-clickhouse).
+
+[MIT License](LICENSE)
