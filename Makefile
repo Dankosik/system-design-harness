@@ -1,4 +1,4 @@
-.PHONY: doctor board board-stop install-excalidraw-skill
+.PHONY: doctor test board board-stop install-excalidraw-skill
 
 doctor:
 	@command -v node >/dev/null || (echo "Missing node (>= 22 required)" && exit 1)
@@ -6,6 +6,9 @@ doctor:
 	@echo "node: $$(node -v)"
 	@npx -y @excalidraw/cli --version
 	@npx -y mcp-excalidraw-server status || true
+
+test:
+	@node --test .agents/skills/live-whiteboard/scripts/compile-frame.test.mjs
 
 board:
 	@npx -y mcp-excalidraw-server start

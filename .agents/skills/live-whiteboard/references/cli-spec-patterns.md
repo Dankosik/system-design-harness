@@ -6,9 +6,24 @@ These examples use `@excalidraw/cli` 1.4.0. Check the installed subcommand's `--
 
 ## JSON topology and state
 
-Use `diagram` for F1, F2, F3 and optional F5. Put the key on the second title line and repeat each semantic `id` in its visible label. Resolve every `group` against group IDs and every `from` and `to` against node IDs. An unknown endpoint produces a warning on stderr and drops the edge. Compilation and strict lint can both exit zero.
+Use a JSON spec for F1, F2, F3 and optional F5. Put the key on the second title line and repeat each semantic `id` in its visible label. Resolve every `group` against group IDs and every `from` and `to` against node IDs. An unknown endpoint produces a warning on stderr and drops the edge. Compilation and strict lint can both exit zero.
 
-Node `kind` controls appearance. For a broker use `queue` plus a label such as `[MQ-01] Order events`. An edge's optional `kind` colors outcomes (`success`, `failure`, `warning`, `info`). Place the agreed operation ID in `label` when known, including for parallel arrows. Endpoints and step numbers alone cannot identify an operation. F1 may show a journey before contracts exist. Use `nodeSpacing` for peers and `layerSpacing` between ranks when labels crowd the route.
+Node `kind` controls both schematic silhouette and color. Always pick the specific infrastructure kind rather than collapsing caches, object stores, workers or edges onto `database` or `service`.
+
+| `kind` | Accepted aliases | Schematic shape & color | Use for |
+| --- | --- | --- | --- |
+| `database` | `db`, `sql` | 3D vertical cylinder (green) | Relational, analytical or document databases (`[DB-01]`) |
+| `cache` | `kv`, `redis` | Chamfered octagon + lightning bolt (orange) | In-memory caches, KV stores, rate-limit state (`[CACHE-01]`) |
+| `queue` | `broker`, `mq`, `stream`, `topic` | 3D horizontal pipe + queued slots (yellow) | Message brokers, event streams, job queues (`[MQ-01]`) |
+| `storage` | `bucket`, `blob`, `s3`, `object_storage` | Folder-tab box + bucket icon (teal) | Object, blob or file storage (`[S3-01]`) |
+| `cdn` | `edge`, `gateway`, `lb`, `proxy`, `waf` | 6-sided hexagon (indigo) | CDN, edge proxy, WAF, load balancer, API/egress gateway (`[CDN-01]`, `[EDGE-01]`) |
+| `worker` | `consumer`, `job`, `cron`, `sandbox` | Framed double-rail process box (blue) | Background workers, queue consumers, isolated sandboxes |
+| `service` | `api`, `app` | Clean rounded box (sky blue) | Stateless APIs, backend services, modular monoliths (`[APP-01]`) |
+| `client` | `browser`, `web`, `mobile`, `actor`, `user` | Browser window frame + titlebar dots (cyan) | Web/mobile clients, human actors, partner callers (`[WEB-01]`) |
+| `external` | `third_party`, `saas`, `cloud` | Dashed boundary card + `↗` link icon (pink) | 3rd-party APIs, IdPs, payment gateways, external SaaS (`[EXT-01]`) |
+| `decision` / `terminal` / `warning` / `note` / `default` | — | Diamond / pill / red card / sticky note / plain rounded box | Branches, F3 lifecycle states, risks and annotations |
+
+An edge's optional `kind` colors outcomes (`success`, `failure`, `warning`, `info`), and optional `"style": "dashed"` draws a dashed arrow for async or secondary links. Place the agreed operation ID in `label` when known, including for parallel arrows. Endpoints and step numbers alone cannot identify an operation. F1 may show a journey before contracts exist. Use `nodeSpacing` for peers and `layerSpacing` between ranks when labels crowd the route.
 
 ### F1 · specs/F1.json
 
@@ -32,7 +47,7 @@ Node `kind` controls appearance. For a broker use `queue` plus a label such as `
 
 ```json
 {
-  "title": "[F2] Apps and stores - Order creation v001\nKey: dashed box = trust zone, arrows = requests, SoR = system of record",
+  "title": "[F2] Apps and stores - Order creation v001\nKey: dashed box = trust zone, cylinder = DB, window = client, SoR = system of record",
   "direction": "RIGHT",
   "groups": [{"id": "core", "label": "Private zone"}],
   "nodes": [
@@ -70,12 +85,13 @@ For F5 use the same pattern with one group per failure domain. Give replicas dis
 
 ## Mermaid sequences
 
-Use `mermaid` for F4. Aliases shorten the source only. Keep the visible participants and their order fixed across scenarios. A spanning note marks the horizontal commit boundary. Put the line where the effect becomes durable, even if the caller never learns the result.
+Use Mermaid for F4. Aliases shorten the source only. Keep the visible participants and their order fixed across scenarios. Add a `%% kinds:` comment line mapping each participant alias to its F2 `kind` so sequence headers render with the same schematic shapes and colors as F2 while remaining valid standard Mermaid. A spanning note marks the horizontal commit boundary. Put the line where the effect becomes durable, even if the caller never learns the result.
 
 ### F4a · specs/F4a.mmd
 
 ```mermaid
 sequenceDiagram
+    %% kinds: E=client, A=service, D=database
     participant E as [EXT-01] Partner
     participant A as [APP-01] Orders API
     participant D as [DB-01] Orders
@@ -92,6 +108,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
+    %% kinds: E=client, A=service, D=database
     participant E as [EXT-01] Partner
     participant A as [APP-01] Orders API
     participant D as [DB-01] Orders
@@ -113,16 +130,14 @@ The timeout describes the partner's knowledge. Only draw this replay path if the
 
 ## Compile and check
 
-Choose the matching pair. Compile clean once so the browser and the PNG use the same checked scene.
+Compile with `scripts/compile-frame.mjs` from `02-architecture/` (resolving the harness root path). It compiles the spec through `@excalidraw/cli`, renders schematic node silhouettes as grouped native Excalidraw elements, runs `check --strict` before overwriting the output scene, and optionally renders the light PNG in one pass.
 
 ```sh
-npx -y @excalidraw/cli diagram specs/F2.json --out F2.excalidraw --style clean &&
-  npx -y @excalidraw/cli check F2.excalidraw --strict
+node ../../../../.agents/skills/live-whiteboard/scripts/compile-frame.mjs specs/F2.json --out F2.excalidraw --render frames/F2.png
 ```
 
 ```sh
-npx -y @excalidraw/cli mermaid specs/F4b.mmd --out F4b.excalidraw --style clean &&
-  npx -y @excalidraw/cli check F4b.excalidraw --strict
+node ../../../../.agents/skills/live-whiteboard/scripts/compile-frame.mjs specs/F4b.mmd --out F4b.excalidraw --render frames/F4b.png
 ```
 
-The 1.4.0 layout checker has 18 issue types. Strict mode fails on warnings too. Fix the source for the named elements, regenerate and check the whole scene again. A failed compile may leave an older output on disk.
+Omit `--render` during incremental whiteboard iterations when you only need the checked `.excalidraw` scene to push to the browser. The 1.4.0 layout checker has 18 issue types and strict mode fails on warnings too. Fix the source for the named elements, regenerate and check the whole scene again; a failed check preserves the previous scene on disk.

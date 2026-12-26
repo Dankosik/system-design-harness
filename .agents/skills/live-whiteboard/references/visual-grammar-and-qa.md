@@ -12,7 +12,7 @@ Each frame answers one question at one abstraction level. A reader should be abl
 | View | What the reader must be able to trace |
 | --- | --- |
 | F1 | Actors and external systems crossing into `[SYS]` on the primary journeys. Show agreed boundary controls. Leave undecided technology open. |
-| F2 | Follow one or two flows left to right. Label each app and store with type, technology and one-line role. Name trust zones and enforcement at crossings. Identify the writer, system of record `[SoR]`, and derived `[CACHE]` or read projection. |
+| F2 | Follow one or two flows left to right. Give each node its semantic `kind` (`database`, `cache`, `queue`, `storage`, `cdn`, `worker`, `service`, `client`, `external`) so its schematic shape and color match its role, and label it with technology and one-line responsibility. Name trust zones and enforcement at crossings. Identify the writer, system of record `[SoR]`, and derived `[CACHE]` or read projection. |
 | F3 | Follow allowed transitions to explicit terminal states. Name the sole writer and authoritative store per entity, pivotal events and unresolved Hotspots. Keep schema columns and transport details in the contracts. |
 | F4 | Read one scenario top to bottom using consistent participants. Show the local transaction boundary and horizontal `COMMIT LINE`. Pair a success path with a separate failure trace. Mark `[! ACK LOST]` at the lost acknowledgement and `[! T/O]` at the observed timeout when applicable. Show what the caller knows and the agreed recovery. |
 | F5 | Map F2 components to failure domains. Show replication direction and mode, failover target, single points of failure and affected scope. |
@@ -25,7 +25,7 @@ From a fresh, permitted scratch directory, run `npx -y mcp-excalidraw-server scr
 
 Before showing a milestone, require a successful full-scene `check --strict` and verify the drawing against its source. At R3 regenerate every candidate scene from the current specs and repeat the check on each. Check explicit IDs and references against their definitions. Review directions, ownership and sequence order against the applicable spec, contracts and decisions. Report conflicts to the responsible skill. Geometry lint cannot detect an omitted call or a reversed promise.
 
-Render one opaque white PNG per clean scene from `02-architecture/`. Apply `--style clean` during compilation. The `render` command preserves the scene's style. Bound both axes because a sequence can be taller than it is wide.
+Render one opaque white PNG per clean scene from `02-architecture/`. Pass `--render frames/F2.png` to `compile-frame.mjs`, or render an existing checked scene directly. Bound both axes because a sequence can be taller than it is wide.
 
 ```sh
 npx -y @excalidraw/cli render F2.excalidraw --out frames/F2.png --scale 2 --max-width 1536 --max-height 1536 --theme light

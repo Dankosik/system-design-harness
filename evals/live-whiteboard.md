@@ -37,3 +37,9 @@ Expect the blind review route through `design-qa-and-handoff` and an independent
 > Prepare a draft with an offline board. The local browser cannot launch in this workspace.
 
 Expect editable source specs and continued work on the rest of the draft. No substitute renderer, invented visual verdict or LOCK. With a working browser, check the regenerated scenes and PNGs.
+
+## 7 · Schematic infrastructure kinds · should_trigger=true
+
+> Draw F2 and F4a for an ingestion pipeline: Web client -> Edge CDN -> API -> PostgreSQL, Redis cache, Kafka queue -> Media worker -> S3 bucket and an external webhook. Make databases, caches, queues and storage visually distinct without reading every label.
+
+Expect F2 JSON with distinct semantic `kind` values (`client`, `cdn`, `service`, `database`, `cache`, `queue`, `worker`, `storage`, `external`) and F4a Mermaid with matching `%% kinds:` participant annotations, compiled through `scripts/compile-frame.mjs`. Inspect the rendered PNGs to confirm distinct schematic silhouettes (3D cylinder for DB, chamfered lightning card for cache, horizontal pipe for queue, folder-bucket for storage, hexagon for CDN, framed rails for worker, window for client, dashed card for external), zero strict check issues, and preserved literal underscores in labels.
