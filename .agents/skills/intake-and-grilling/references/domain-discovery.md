@@ -2,9 +2,9 @@
 
 ## Walking Skeleton
 
-Trace the smallest release that carries one actor from a real trigger to a useful result. Keep one or two primary journeys. A second earns its place when it exposes a different obligation, such as the recipient actually collecting a reservation.
+Trace the smallest release that carries one actor from a real trigger to a useful result. Include additional journeys when they expose a different obligation, such as the recipient actually collecting a reservation.
 
-Tell each **Domain Story** with named roles, what they handle and whom they hand it to. Mark 4–7 **Pivotal Events** in the past tense. Before each decision, name the **Read Model**, the information that actor must see to act. Mark disputed meanings, missing authority and uncertain outcomes as **Hotspots** at the event they affect.
+Tell each **Domain Story** with named roles, what they handle and whom they hand it to. Mark **Pivotal Events** in the past tense. Before each decision, name the **Read Model**, the information that actor must see to act. Mark disputed meanings, missing authority and uncertain outcomes as **Hotspots** at the event they affect.
 
 | Actor and Read Model | Action | Pivotal Event |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Keep exceptions as short traces branching from an event. For instance, the membe
 
 ## Example Mapping
 
-Test a disputed rule with the smallest pair of examples that separates interpretations. For “collect by noon,” compare a member who checks in at 11:59 and receives the drill at 12:05 with one who arrives at 12:05. Does checking in protect the reservation? The answer decides when the next member can claim it.
+Test a disputed rule with a pair of examples that separates interpretations. For “collect by noon,” compare a member who checks in at 11:59 and receives the drill at 12:05 with one who arrives at 12:05. Does checking in protect the reservation? The answer decides when the next member can claim it.
 
 Carry open questions and provisional rules into the ledger. If the examples require a second workflow, offer that variation as a scope cut.
 

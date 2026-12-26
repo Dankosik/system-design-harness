@@ -11,11 +11,11 @@ Return a concise proposal in chat only. Keep the harness, locked packages and ex
 
 ## Establish what happened
 
-Identify the exact `projects/<date>-<slug>/vNNN/` and check `00-manifest.json` for status, archetype and lock time.
+Identify the exact `projects/<date>-<slug>/vNNN/` and check `00-manifest.json` for status and lock time.
 Match reports to the revision each reviewer or builder saw. Separate R3 issues fixed before `LOCK` from gaps that survived it.
 If evidence is missing, mark affected conclusions unverified. Ask only for sources that would change the decision.
 
-Apply the archetype’s gates in `docs/workflow.md` and Definition of Ready in `docs/handoff.md`.
+Check the decisions at risk against `docs/workflow.md` and `docs/handoff.md`.
 Pair each package path and ID or section with a cited observation and its cost.
 
 - **Review** — Check the critic’s failure trace against the candidate and any verifier ruling.

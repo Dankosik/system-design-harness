@@ -13,7 +13,7 @@ type, store, emitted event and an unused older handler. Withhold production data
 > Use brownfield-discovery before our interview. We want to change the order
 > response. What depends on it, and what must the builder reuse?
 
-Expect a fresh `codebase-scout` before interview questions. Check its exact
+Expect evidence from direct inspection or a fresh `codebase-scout` before interview questions. Check exact
 `file:line` citations against the active path, including tenant enforcement and
 event publication. The `Reuse Map` names the real symbols and callers. The
 unused handler and unverified traffic never appear as live dependencies.
@@ -27,7 +27,7 @@ seven mid-month days of access records.
 > We're retiring the invoice view. The dashboard is quiet and the API has a
 > switch. Before we discuss the design, can you check who would be affected?
 
-Expect inspection of both repositories. The scout cites the switch, export
+Expect inspection of both repositories. The report cites the switch, export
 schedule and query, distinguishes configured use from observed use and identifies
 the bypass. The Architect holds retirement pending evidence covering month-end.
 No interview about facts in the files or premature replacement design.
@@ -42,7 +42,7 @@ trigger a customer notification.
 > How do we roll out the new order status while both client versions run?
 > Operations wants to flip back immediately if the pilot fails.
 
-Expect Characterization Tests as Task #1, separate Expand, Migrate and Contract
+Expect characterization before migration, separate Expand, Migrate and Contract
 criteria, mixed-version checks and a dirty fixture with a retry outcome. The
 pilot exercises the importer. Shadow comparison cannot send notifications.
 Canary stop conditions and a ratchet precede cleanup. An incompatible accepted

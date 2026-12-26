@@ -17,20 +17,20 @@ Resume from the active version's manifest, ledger, decisions and existing specs.
 
 | When | Frame | Question to answer |
 | --- | --- | --- |
-| R0, before Gate 1 | F1 · System Context & User Journeys | Who crosses the boundary and why? Show one black box, no internals. |
-| R1, after Gate 1 | F2 · Apps, Stores & Trust Zones | Which runnable apps and stores serve the primary flows? |
+| R0, clarifying scope | F1 · System Context & User Journeys | Who crosses the boundary and why? Show one black box, no internals. |
+| R1, proposing a design | F2 · Apps, Stores & Trust Zones | Which runnable apps and stores serve the primary flows? |
 | Stateful or multiple stores | F3 · Data Ownership & State Lifecycle | Who can change each entity, and which transitions are allowed? |
 | Critical writes or side effects | F4a/b · Critical Sequence & Failure Traces | Where does the effect commit, what can the caller observe, and how does it recover? |
 | Placement drives the design | F5 · Deployment / HA | What fails together and where does traffic go next? |
 
-For a stateless Compact design without external effects, stop at F2. Distributed and Brownfield designs require F1–F4. Use the scout's As-Is and Reuse Map to distinguish current, transitional and target paths.
+Choose views by the question they answer. Distinguish current and proposed paths where they differ.
 
 ## Run the live session
 
 1. Start once with `make board` at the harness root, or run `npx -y mcp-excalidraw-server start` and open `http://127.0.0.1:3000` in the Owner's browser. Keep both ends on loopback. Verify the URL and a connected browser with `npx -y mcp-excalidraw-server status`. If disconnected, give the local URL and continue permitted file work offline.
 2. Work in `projects/<date>-<slug>/vNNN/02-architecture/`. Create `specs/` and `frames/` as needed. Edit `specs/<frame>.json` or `specs/<frame>.mmd` as the drawing source of truth. Derive `<frame>.excalidraw` and `frames/<frame>.png` from it. Never round-trip through a canvas export.
-3. Preserve the mental map. Add one coherent slice, usually 3–5 elements, as you explain it. Keep anchor order and direction stable. Preview significant reflow and split or announce a larger move before replacing the view.
-4. Compile and run `check --strict` on the changed frame. Resolve generation warnings and layout issues before publishing. Keep the last good view visible on failure.
+3. Preserve the mental map. Add a coherent change as you explain it. Keep anchor order and direction stable. Preview significant reflow and split or announce a larger move before replacing the view.
+4. Compile and run `check --strict` on the changed frame. Resolve generation warnings and layout issues before publishing. Keep the last good view visible on failure. If the environment blocks rendering, keep the sources, report the missing check and continue other draft work without building a substitute renderer.
 5. Inspect the connected canvas with `npx -y mcp-excalidraw-server describe` before each push. Replacement clears the **entire** shared canvas. Replace only an empty board or this session's known view. If unfamiliar content or Owner edits appear, pause replacement until they are preserved and the Owner agrees.
 6. Push the checked scene with `npx -y mcp-excalidraw-server import F2.excalidraw --replace`, substituting the active filename. Verify the title and changed path in the browser. If direct inspection is unavailable, use the [browser check](references/visual-grammar-and-qa.md#browser-check).
 

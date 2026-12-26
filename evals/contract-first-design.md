@@ -1,6 +1,6 @@
 # Contract-first design evals
 
-Run each prompt in a fresh workspace with the harness and sibling skills available. For positive cases, seed a draft with the stated decisions and matching architecture edges. Require a skill invocation, writes confined to the draft’s `03-contracts/` and independent validation of 2–3 examples per key contract. Keep published baselines read-only. Score skill calls, file diffs and validator results.
+Run each prompt in a fresh workspace with the harness and sibling skills available. For positive cases, seed a draft with the stated decisions and matching architecture edges. Require a skill invocation, writes confined to the draft’s `03-contracts/` and independent validation of contract examples. Keep published baselines read-only. Score skill calls, file diffs and validator results.
 
 ## 1. Explicit HTTP handoff · should_trigger=true
 

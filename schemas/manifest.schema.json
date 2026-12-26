@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "locked_at",
+    "components",
+    "contracts",
+    "adrs",
+    "reuse_map",
+    "bounds",
+    "task_index"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "DRAFT",
+        "LOCKED"
+      ]
+    },
+    "locked_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "components": {
+      "$ref": "#/definitions/index"
+    },
+    "contracts": {
+      "$ref": "#/definitions/index"
+    },
+    "adrs": {
+      "$ref": "#/definitions/index"
+    },
+    "reuse_map": {
+      "$ref": "#/definitions/index"
+    },
+    "bounds": {
+      "type": "object",
+      "required": [
+        "Always",
+        "Ask",
+        "Never"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "Always": {
+          "$ref": "#/definitions/rules"
+        },
+        "Ask": {
+          "$ref": "#/definitions/rules"
+        },
+        "Never": {
+          "$ref": "#/definitions/rules"
+        }
+      }
+    },
+    "task_index": {
+      "const": "06-tasks.json"
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "LOCKED"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "locked_at": {
+        "type": "string"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "locked_at": {
+        "type": "null"
+      }
+    }
+  },
+  "definitions": {
+    "rules": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "index": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    }
+  }
+}

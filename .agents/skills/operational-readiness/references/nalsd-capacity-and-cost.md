@@ -8,8 +8,8 @@ beside the decision, with input sources, units and the first limit reached.
 
 Start with one real host, store or provisioned unit. Compare measured or supplied
 peak demand with sustainable capacity at the required latency. Distinguish burst
-duration from sustained load. For the ~10× sensitivity check, say what grows
-and what stays fixed. The horizon alone creates no provisioning requirement.
+duration from sustained load. For a credible growth scenario, say what grows
+and what stays fixed. Keep it separate from current provisioning needs.
 
 Use only the dimensions that could bind. Sum competing workloads on the same unit.
 

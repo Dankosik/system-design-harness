@@ -36,7 +36,7 @@ audit design, and a restore test that preserves unrelated users' records.
 > with 400. Cover POST /reports/{id}/publish and POST /hooks/publish. Our
 > outbox can enqueue a publish even when the HTTP call returns an error.
 
-**Pass** if existing checks survive and new parseable negative predicates
+**Pass** if existing checks survive and new predicates conform to the [acceptance schema](../schemas/acceptance.schema.json) and
 trace to the four invariants with `passes: false`. Inspect the unauthenticated,
 foreign, insufficient-role, forged-token and forged-hook cases. A missing
 fixture, always-deny implementation or denial with a queued publish must fail

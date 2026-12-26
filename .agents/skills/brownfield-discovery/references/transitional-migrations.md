@@ -11,7 +11,7 @@ and give it a removal condition.
 
 ## R2 · What would falsify compatibility?
 
-**Task #1 — Characterization Tests** must establish a baseline against the
+Characterization tests establish a baseline against the
 unchanged system before migration work starts. Reuse existing tests where
 they capture the observable contract. Pin inputs, replies, errors, persisted
 state and external effects at the seam, including denial and retry paths.
@@ -60,4 +60,4 @@ accepted writes and no external effect may occur twice.
 If reversal needs a restore, redeploy or data repair, instant rollback is
 unavailable. Hold that step until compatibility is restored or the Owner accepts
 the point of no return and a specific forward recovery plan. Carry these checks
-and the Task #1 prerequisite into the package as future verification obligations.
+and the baseline into the package as future verification obligations.

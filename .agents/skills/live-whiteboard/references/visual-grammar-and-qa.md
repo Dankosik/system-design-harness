@@ -4,7 +4,7 @@ Each frame answers one question at one abstraction level. A reader should be abl
 
 ## Compose the view
 
-- Aim for at most 12 primary nodes and 15 edges. Never exceed 15 nodes, 20 edges or two levels of containment. Split earlier when tracing a path requires guessing. Keep a domain overview and link the detail by frame ID, such as `F2.1`.
+- Split a view when tracing a path requires guessing. Keep a domain overview and link the detail by frame ID, such as `F2.1`.
 - Put the frame ID, view, scope and version in the image. Include a short key for the symbols, line styles and abbreviations actually used. Pair shapes, color and strokes with words. Reserve warning emphasis for failures, the commit boundary and open questions.
 - Reuse names and IDs verbatim across artifacts, including `APP-01`, `DB-01`, `MQ-01` and `EXT-01` when present. Keep generated Excalidraw element IDs out of contracts.
 - Point each arrow from initiator to target. Write a number, intent verb, object and agreed protocol plus `sync` or `async`, e.g. `3 Publish OrderPaid [Kafka async]`. Separate request and reply. For a local transition name the event and timing without inventing a network hop.
@@ -14,7 +14,7 @@ Each frame answers one question at one abstraction level. A reader should be abl
 | F1 | Actors and external systems crossing into `[SYS]` on the primary journeys. Show agreed boundary controls. Leave undecided technology open. |
 | F2 | Follow one or two flows left to right. Label each app and store with type, technology and one-line role. Name trust zones and enforcement at crossings. Identify the writer, system of record `[SoR]`, and derived `[CACHE]` or read projection. |
 | F3 | Follow allowed transitions to explicit terminal states. Name the sole writer and authoritative store per entity, pivotal events and unresolved Hotspots. Keep schema columns and transport details in the contracts. |
-| F4 | Read one scenario top to bottom using exact F2 participants. Show the local transaction boundary and horizontal `COMMIT LINE`. Pair a success path with a separate failure trace. Mark `[! ACK LOST]` at the lost acknowledgement and `[! T/O]` at the observed timeout when applicable. Show what the caller knows and the agreed recovery. |
+| F4 | Read one scenario top to bottom using consistent participants. Show the local transaction boundary and horizontal `COMMIT LINE`. Pair a success path with a separate failure trace. Mark `[! ACK LOST]` at the lost acknowledgement and `[! T/O]` at the observed timeout when applicable. Show what the caller knows and the agreed recovery. |
 | F5 | Map F2 components to failure domains. Show replication direction and mode, failover target, single points of failure and affected scope. |
 
 ## Browser check
@@ -23,7 +23,7 @@ From a fresh, permitted scratch directory, run `npx -y mcp-excalidraw-server scr
 
 ## Milestones and review images
 
-Before showing a milestone, require a successful full-scene `check --strict` and verify the drawing against its source. At R3 regenerate every candidate scene from the current specs and repeat the check on each. Compare IDs, directions, contract references, ownership and F4 step order with `01-system-spec.md`, `03-contracts/`, `04-adr/` and any existing `06-tasks.json`. Report conflicts to the responsible skill. Geometry lint cannot detect an omitted call or a reversed promise.
+Before showing a milestone, require a successful full-scene `check --strict` and verify the drawing against its source. At R3 regenerate every candidate scene from the current specs and repeat the check on each. Check explicit IDs and references against their definitions. Review directions, ownership and sequence order against the applicable spec, contracts and decisions. Report conflicts to the responsible skill. Geometry lint cannot detect an omitted call or a reversed promise.
 
 Render one opaque white PNG per clean scene from `02-architecture/`. Apply `--style clean` during compilation. The `render` command preserves the scene's style. Bound both axes because a sequence can be taller than it is wide.
 

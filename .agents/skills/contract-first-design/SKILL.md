@@ -20,7 +20,7 @@ Load the guides for the boundaries in scope before editing.
 
 ## Separate decisions from encoding
 
-Trace R1–R2 flows to their graph edges and active ADRs. For brownfield changes, start from the Reuse Map and published contracts.
+Trace flows to the relevant views and active ADRs. For brownfield changes, start from the Reuse Map and published contracts.
 Invoke the skill tool only for open decisions, with a separate call for each applicable bare name.
 
 | Open decision | Skill |
@@ -32,17 +32,17 @@ Invoke the skill tool only for open decisions, with a separate call for each app
 | ClickHouse modeling | `clickhouse-model` |
 | Threat model, trust policy or negative security oracles | `security-and-tenancy` |
 
-If the outcome remains ambiguous, report the affected contract ID and the consequence of guessing to the architect. Pause the affected change. A conflict with a locked gate stops the round.
+If the outcome remains ambiguous, report the affected contract ID and the consequence of guessing to the architect. Pause the affected change. Reopen any conflicting Owner decision.
 
 ## Encode once
 
 - Give operations, messages and entities stable IDs. Reuse shared types by reference. Keep private helpers out.
 - Link each mutation to its agreed commit boundary. For external calls, webhooks and consumers, bind the agreed idempotency key source, scope, deduplication store, TTL and duplicate outcome. Include chunk size and resume cursor for batches and backfills.
 - Use native constraints first. Bind remaining rules to keyed records with a checkable schema or to existing decision IDs. Never restate fields in prose or ship `...`, `TODO` or other stubs.
-- Supply **2–3 canonical examples per key contract**. Include an ordinary success, a valid limit case and, wherever defined, a valid error response or failure envelope. Bind each to its exact version, direction and schema.
+- Supply canonical examples covering success, meaningful boundaries and defined errors. Bind each to its exact version, direction and schema.
 
 ## Verify before R3 review
 
 Run the applicable branch checks against the delivered files. Parse every example and validate it against its bound schema. Reject duplicate keys and unresolved references. Keep invalid probes outside the canonical set.
-Cross-check edges and contract IDs in both directions against `02-architecture/specs/`. Verify one writer per store, table, entity and topic. Return stable references for every constrained `Entity.field` and applicable FR, INV and ADR IDs.
+Resolve explicit operation references in `02-architecture/specs/`. Check the depicted flows against actual contracts and identify write authority per resource. Return stable references for every constrained `Entity.field` and applicable FR, INV and ADR IDs.
 Report artifact paths, validation commands and outcomes. Mark any missing validator, fixture or decision as an explicit gap. Leave package review and `LOCK` to the harness.

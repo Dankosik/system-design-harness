@@ -25,7 +25,7 @@ Start from the ledger, F1 journeys, F2 IDs, contracts and available F4 traces.
 For brownfield changes, include the overlap period and effects on existing callers.
 Distinguish measurements, contractual limits, Owner requirements and assumptions.
 If a missing fact changes the recommendation, name the deciding measurement or
-Owner choice. Pause on a conflict with an approved gate.
+Owner choice. Pause on a conflict with an confirmed decision.
 
 ## Resolve an open design question
 
@@ -40,7 +40,6 @@ Record the resulting limit or promise in the relevant row.
 
 ## Hand off the decision
 
-Keep R2 to compact rows and bullets that fit the shared 200-line spec at R3.
 State the recommendation, its price and a measurable `Reopen if` condition.
 Include applicable pool limits, deployment assumptions and retention constraints
 that a builder cannot infer from code.

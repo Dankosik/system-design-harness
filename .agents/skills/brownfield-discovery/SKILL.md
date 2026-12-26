@@ -2,7 +2,7 @@
 name: brownfield-discovery
 description: >-
   Ground a brownfield design in an existing codebase before interviewing the
-  Owner. Use for Stage 0B discovery, tracing hidden consumers of a live API,
+  Owner. Use for existing system discovery, tracing hidden consumers of a live API,
   event or shared schema, finding seams and reuse points, or planning a
   phased replacement while old clients still run.
 ---
@@ -16,37 +16,17 @@ and recovery procedures without executing them. Protect secrets and private data
 
 - **Discovery** — Before inspecting a target or checking a scout report, read
   [As-Is and reuse audit](references/as-is-and-reuse-audit.md).
-- **Transition** — When designing coexistence or retirement after Gate 1, read
+- **Transition** — When designing coexistence or retirement, read
   [Transitional migrations](references/transitional-migrations.md).
 
-## Stage 0B · Before the Owner interview
+## Before the interview
 
-For Archetype C, the Principal Architect first dispatches `codebase-scout` in a
-fresh context with the target paths, stated goal, scope and audit guide. Request
-a missing target or snapshot before discovery. Report any gap in isolation.
+Inspect the target yourself or dispatch a fresh read-only `codebase-scout` when independent discovery helps. Supply the revision, goal, scope and audit guide. If the target is missing, ask for it.
 
-As scout, return only verified `Observed Facts` and evidence gaps. Anchor each
-fact to an exact `file:line` across the `As-Is` topology, contracts, schemas,
-seams, blast radius and `Reuse Map`. Stop before questions or target design.
+Anchor observations to the active path and exact source locations. Record relevant consumers, contracts, reuse points and gaps. As scout stop there. As Architect verify the evidence, update the ledger and take only unresolved choices into the interview.
 
-As Architect, check the evidence before updating the ledger. Keep inferences in
-`Reversible Assumptions` only when a wrong guess is safe to undo. Put unresolved
-facts that could change scope, safety or feasibility in `Blocking Unknowns`.
-Take only remaining decisions and gaps into the interview.
+## What must survive?
 
-## R1–R2 · What must survive the transition?
+Keep a working path when replacement buys nothing. For transitions compare current and proposed behavior on the same input. Trace a write accepted just before rollback when applicable. Mark the point of no return.
 
-After scope approval, show current and transitional paths for the same flow.
-Keep the working path if replacing it buys nothing. After Gate 2, trace a
-failure through the approved owners and contracts, including a write accepted
-just before rollback. Mark the point of no return.
-
-## Where does responsibility change?
-
-As Architect, invoke the skill tool by bare name for each applicable branch.
-
-- Owner interview after discovery → `intake-and-grilling`
-- Cutover protocol or transfer of write authority → `system-design`
-- PostgreSQL rolling DDL mechanics → `postgres-migration`
-- Verification and package preparation → `design-qa-and-handoff`
-- Task breakdown in a fresh context after Owner `LOCK` → `decompose-tasks`
+Invoke the skill tool with `system-design` for ownership transfers or `postgres-migration` for rolling DDL. Carry the reuse map and any compatibility obligations into the draft.

@@ -1,7 +1,7 @@
 ---
 name: system-design
 description: >-
-  Design or change a distributed system. Use for service boundaries, code vs
+  Compare build vs reuse, plan feasibility checks or design distributed systems. Cover code vs
   data/model rules, write races and consistency, stale reads and caches,
   sharding, capacity and overload, backlog recovery, failover, rebuilding
   projections, resumable exports, and moving write authority.
@@ -19,6 +19,7 @@ For a new system, sketch the smallest end-to-end path: what must commit together
 
 Stop if supplied facts already settle the choice. Follow a guide only when an unresolved distinction could reverse the decision:
 
+- Choosing an approach or testing a deciding assumption? [Solution exploration and feasibility](references/compare.md)
 - Lost replies, idempotency, sync vs async delivery, consumers, timers, outboxes, or sagas? [Service contract](../service-contract/SKILL.md)
 - Fixed proposal, ADR, RFC, or migration to test? [Architecture review](../architecture-review/SKILL.md)
 - Who must release together? [Boundaries](references/boundaries.md)
@@ -36,6 +37,6 @@ Stop if supplied facts already settle the choice. Follow a guide only when an un
 
 ## How much work is warranted?
 
-A reversible local choice needs only a recommendation, its price, remaining risk, and what would change it. [Compare](references/compare.md) competing allocations of responsibility when options remain viable. For disjoint primary sources, high reversal cost, or independent critique, use [coordination](references/coordination.md).
+A reversible local choice needs only a recommendation, its price, remaining risk, and what would change it. For disjoint primary sources, high reversal cost, or independent critique, use [coordination](references/coordination.md).
 
 Lead with the decision or open choice. Before handing off a larger design, reconcile diagrams, contracts, failure outcomes, and rollout as the next service owner and on-call engineer. Return any change of guarantee to its owner.

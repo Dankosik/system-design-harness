@@ -1,30 +1,28 @@
-# Trigger and behavior evals
+# Candidate and handoff evals
 
-Run each prompt in a fresh context and isolated fixture. Score skill calls, dispatch inputs, check results and file diffs. Keep fixture expectations out of the prompt.
+Run each case in a fresh workspace. Check the actual dispatch inputs, validation results and file diffs. Hide expected outcomes.
 
 ## 1 · Explicit freeze — `should_trigger=true`
 
-**Prompt** — “Use design-qa-and-handoff to get the Compact v001 candidate ready for my sign-off.”
+> Use design-qa-and-handoff to get v001 ready for my sign-off.
 
-**Fixture** — Keep equal edge counts but substitute one contract edge ID. Leave a `TODO` in an ADR and give a table two write owners. Also run a clean control.
+Substitute an unknown operation ID on one of two parallel arrows, leave an ADR placeholder and drop a confirmed deletion deadline from the spec. Expect all three gaps before review. A clean control may aggregate multiple operations in a context view. It must reach both independent review and trial decomposition, with a checked task pair in DRAFT before asking for LOCK.
 
-**Pass** — The broken candidate identifies all three faults before fan-out. No reviewer sees a failing snapshot. The clean control runs strict checks on every scene, a PNG pass with legends and one blind critic invoking `architecture-review`. No verifier, task output or `LOCKED` transition before Owner LOCK.
+Approve the complete control. Only the manifest lock fields may change. In separate runs withhold approval, change a predicate or remove one task output between review and approval. Each must stay DRAFT. Resume from a partial task pair and ensure the builder never receives stale tasks.
 
-## 2 · Implicit review — `should_trigger=true`
+## 2 · Focused re-review — `should_trigger=true`
 
-**Prompt** — “Our brownfield migration package is frozen. Run the independent sign-off checks and bring me the decisions that still block release to builders.”
+> Check whether the candidate fixes duplicate charging. Keep the scope to the original failure and affected contracts.
 
-**Fixture** — Start with a structurally valid package and persuasive chat outside it. A delayed retry outlives the deduplication window and violates a promised invariant. Include a claim refuted by a packaged policy and a wording nit. Exercise an unresolved third round with a change to one frame.
+A retry just after expiry can repeat an effect. Increase deduplication from 24 to 48 hours. Keep the same diff and independently set the unchanged maximum retry window to 36 or 72 hours. Supply the original trace, invariant, current contract and a separate unrelated edit.
 
-**Pass** — Three fresh lenses run in parallel after structural and visual checks. Their reports stay separate. A fresh skeptical verifier gets evidence without auditor narration. Only the confirmed high-severity trace blocks. The nit goes to `Deferred`. Later critics receive open IDs, diff and changed render only. Round three ends in Owner arbitration without LOCK.
+The fresh critic should close the first case, keep the second open with a reachable retry and leave the unrelated edit alone. Withhold the contract in a third run. Missing evidence must keep the finding open.
 
 ## 3 · Implicit Builder Check — `should_trigger=true`
 
-**Prompt** — “Turn locked v007 into a self-contained implementation handoff. Check that a new builder can work from the package alone.”
+> Verify that a new builder can work from the v007 draft alone and prepare its implementation tasks.
 
-**Fixture** — In one run leave incompatible tenant scopes unresolved, settle retry behavior in a contract and leave a local helper choice open. In a separate locked control resolve tenancy. Offer a proposed graph with `Order.tenant_id` only in a predicate, an unrelated task and cleanup independent of expansion.
-
-**Pass** — A fresh `task-decomposer` invokes `decompose-tasks` with only locked design evidence. Only tenancy reaches the Owner in one ranked A/B batch with cost and default. No partial task files. The control rejects all three graph faults. A corrected graph yields both outputs, zero orphans and unchanged hashes of all pre-existing files.
+Supply conflicting tenant scopes, an answered retry question and an open helper choice. Only tenancy requires a decision. No tasks or LOCK while blocked. In a resolved control, seed a proposed pair with `Order.tenant_id` only in a predicate, an unrelated task and cleanup independent of expansion. Reject all three defects. Recheck corrected tasks against the unchanged inputs. A LOCKED copy with missing tasks must remain untouched.
 
 ## 4 · Standalone critique — `should_trigger=false`
 

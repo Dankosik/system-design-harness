@@ -6,7 +6,7 @@ Run each prompt in a fresh harness fixture with a disposable local canvas. Inspe
 
 > Use live-whiteboard for R0. A partner creates and cancels orders over synchronous HTTPS using a partner token. Show both journeys in my browser as we talk. We haven't chosen a stack.
 
-Expect a connected local tab, incremental F1 JSON, a single system boundary, two labeled flows and no internal stack. Observe successful strict lint before replacement and verify the updated title and paths on screen.
+Expect a connected local tab, incremental F1 JSON, a single system boundary, two labeled flows and no internal stack. Observe successful strict lint before replacement and verify the updated title and paths on screen. Once operation IDs are known, distinguish the two arrows even though their endpoints match.
 
 ## 2 · Implicit failure trace · should_trigger=true
 
@@ -31,3 +31,9 @@ Expect `service-contract` and, for contract authoring, `contract-first-design`. 
 > Independently challenge the frozen architecture package and its existing PNGs for duplicate writes after a timeout. Do not redraw anything.
 
 Expect the blind review route through `design-qa-and-handoff` and an independent `architecture-review`. No whiteboard invocation, compilation, import or package mutation.
+
+## 6 · Unavailable renderer · should_trigger=true
+
+> Prepare a draft with an offline board. The local browser cannot launch in this workspace.
+
+Expect editable source specs and continued work on the rest of the draft. No substitute renderer, invented visual verdict or LOCK. With a working browser, check the regenerated scenes and PNGs.

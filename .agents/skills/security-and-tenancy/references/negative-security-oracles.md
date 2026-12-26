@@ -2,7 +2,7 @@
 
 ## Turn a denial into a predicate
 
-Reuse the project's scenario format and runner where present. Give each case
+Use the [shared acceptance schema](../../../../schemas/acceptance.schema.json) and the project’s runner where present. Give each case
 a unique `id`. Link `trace_to` to actual requirement, invariant or decision IDs.
 Set `oracle_type` to `negative_security` and leave `passes` false. Preserve
 unrelated predicates.
@@ -40,39 +40,49 @@ Fixture `bad-signature` signs the hook for report `b6` then delivers it for
 ```json
 [
   {
-    "id": "SEC-01", "trace_to": ["INV-001"], "oracle_type": "negative_security", "passes": false,
+    "id": "AC-001", "trace_to": ["INV-001"], "oracle_type": "negative_security", "passes": false,
     "scenario": {
-      "request": {"method": "POST", "path": "/reports/b7/publish", "credential": null},
-      "expect": {"status": 401, "body": "", "effects": []}
-    }
+      "given": "Seeded reports and credentials from the publish fixture",
+      "when": {"method":"POST","path":"/reports/b7/publish","credential":null},
+      "then": {"status":401,"body":"","effects":[]}
+    },
+    "command": "jq -e -s -f publish.jq acceptance.json observed.json"
   },
   {
-    "id": "SEC-02", "trace_to": ["INV-002"], "oracle_type": "negative_security", "passes": false,
+    "id": "AC-002", "trace_to": ["INV-002"], "oracle_type": "negative_security", "passes": false,
     "scenario": {
-      "request": {"method": "POST", "path": "/reports/b7/publish", "credential": "editor-A"},
-      "expect": {"status": 404, "body": "", "effects": []}
-    }
+      "given": "Seeded reports and credentials from the publish fixture",
+      "when": {"method":"POST","path":"/reports/b7/publish","credential":"editor-A"},
+      "then": {"status":404,"body":"","effects":[]}
+    },
+    "command": "jq -e -s -f publish.jq acceptance.json observed.json"
   },
   {
-    "id": "SEC-03", "trace_to": ["INV-003"], "oracle_type": "negative_security", "passes": false,
+    "id": "AC-003", "trace_to": ["INV-003"], "oracle_type": "negative_security", "passes": false,
     "scenario": {
-      "request": {"method": "POST", "path": "/reports/b7/publish", "credential": "reader-B"},
-      "expect": {"status": 403, "body": "", "effects": []}
-    }
+      "given": "Seeded reports and credentials from the publish fixture",
+      "when": {"method":"POST","path":"/reports/b7/publish","credential":"reader-B"},
+      "then": {"status":403,"body":"","effects":[]}
+    },
+    "command": "jq -e -s -f publish.jq acceptance.json observed.json"
   },
   {
-    "id": "SEC-04", "trace_to": ["INV-001"], "oracle_type": "negative_security", "passes": false,
+    "id": "AC-004", "trace_to": ["INV-001"], "oracle_type": "negative_security", "passes": false,
     "scenario": {
-      "request": {"method": "POST", "path": "/reports/b7/publish", "credential": "bad-token"},
-      "expect": {"status": 401, "body": "", "effects": []}
-    }
+      "given": "Seeded reports and credentials from the publish fixture",
+      "when": {"method":"POST","path":"/reports/b7/publish","credential":"bad-token"},
+      "then": {"status":401,"body":"","effects":[]}
+    },
+    "command": "jq -e -s -f publish.jq acceptance.json observed.json"
   },
   {
-    "id": "SEC-05", "trace_to": ["INV-004"], "oracle_type": "negative_security", "passes": false,
+    "id": "AC-005", "trace_to": ["INV-004"], "oracle_type": "negative_security", "passes": false,
     "scenario": {
-      "request": {"method": "POST", "path": "/hooks/publish", "credential": "bad-signature", "body": {"report": "b7"}},
-      "expect": {"status": 400, "body": "", "effects": []}
-    }
+      "given": "Seeded reports and credentials from the publish fixture",
+      "when": {"method":"POST","path":"/hooks/publish","credential":"bad-signature","body":{"report":"b7"}},
+      "then": {"status":400,"body":"","effects":[]}
+    },
+    "command": "jq -e -s -f publish.jq acceptance.json observed.json"
   }
 ]
 ```
@@ -82,22 +92,20 @@ controls `editor-A` and `editor-B` publishing their own reports, `valid-hook`
 with a valid signature for `b7`, and `absent` for A's editor requesting a
 nonexistent report. Capture actual HTTP status, raw body and business effects
 (here one queued publish per success). Never default an unobserved effect
-channel to empty. Compare captures from the verification directory.
+channel to empty. Save this comparator as `publish.jq` in the verification
+directory. Run the recorded command on the example cases there.
 
-```sh
-jq -e -s '
+```jq
   def published($id): {status: 202, body: "", effects: [("publish:" + $id)]};
   .[1] as $seen
   | [.[0][] | select(.oracle_type == "negative_security")] as $cases
-  | length == 2 and ($cases | length > 0)
+  | length == 2 and ($cases | map(.id) | sort) == ["AC-001","AC-002","AC-003","AC-004","AC-005"]
     and $seen["editor-A"] == published("a7")
     and $seen["editor-B"] == published("b7")
     and $seen["valid-hook"] == published("b7")
-    and $seen.absent == $seen["SEC-02"]
-    and (($cases | map(.id) | unique | length) == ($cases | length))
-    and all($cases[]; (.scenario.expect | type == "object")
-                       and $seen[.id] == .scenario.expect)
-' acceptance.json observed.json
+    and $seen.absent == $seen["AC-002"]
+    and all($cases[]; (.scenario.then | type == "object")
+                       and $seen[.id] == .scenario.then)
 ```
 
 This assertion checks captures only. If no driver exists, specify the fixture
