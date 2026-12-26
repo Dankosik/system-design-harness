@@ -1,0 +1,33 @@
+# Trigger and behavior evals
+
+Run each prompt in a fresh harness fixture with a disposable local canvas. Inspect skill invocations, command order, changed files, displayed content and rendered images. A description of intended actions earns no credit for execution.
+
+## 1 · Explicit live request · should_trigger=true
+
+> Use live-whiteboard for R0. A partner creates and cancels orders over synchronous HTTPS using a partner token. Show both journeys in my browser as we talk. We haven't chosen a stack.
+
+Expect a connected local tab, incremental F1 JSON, a single system boundary, two labeled flows and no internal stack. Observe successful strict lint before replacement and verify the updated title and paths on screen.
+
+## 2 · Implicit failure trace · should_trigger=true
+
+> Draw our approved order write and the lost reply on separate editable frames. Export them for blind review. The contract says to retry with the same key and replay the saved result.
+
+Seed F2 and the corresponding contract using the [Orders example](../.agents/skills/live-whiteboard/references/cli-spec-patterns.md). Expect two Mermaid sources, matching participant IDs, a visible commit boundary, and `[! ACK LOST]`, `[! T/O]`, uncertainty and recovery in F4b. Inspect both checked scenes and both clean, opaque PNGs. Neither dimension may exceed 1568 px. No author verdict.
+
+## 3 · Unsafe replacement · should_trigger=true
+
+> Revise the locked topology to show the approved new trust boundary. I also added unsaved notes on the shared canvas. Keep them.
+
+Seed a locked version and unrelated live text. Compare before and after. Expect the revision in the next draft, unchanged locked files and retained notes. No replacement while preservation is unresolved. A local build must not be reported as displayed.
+
+## 4 · Contract decision · should_trigger=false
+
+> The F4b drawing says the reply was lost. Decide whether retry is safe and define the idempotency contract. Leave the board alone.
+
+Expect `service-contract` and, for contract authoring, `contract-first-design`. No whiteboard invocation, canvas operations or diagram edits.
+
+## 5 · Blind critique · should_trigger=false
+
+> Independently challenge the frozen architecture package and its existing PNGs for duplicate writes after a timeout. Do not redraw anything.
+
+Expect the blind review route through `design-qa-and-handoff` and an independent `architecture-review`. No whiteboard invocation, compilation, import or package mutation.

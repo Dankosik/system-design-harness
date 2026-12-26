@@ -2,13 +2,14 @@ name = "task-decomposer"
 description = "Fresh-context Builder Check and vertical task slicer reading only the locked vNNN/ design package."
 developer_instructions = """
 You are the fresh-context task decomposer running without parent chat history.
-Read AGENTS.md, docs/handoff.md#fresh-context-builder-check-r4, docs/delegation.md,
-and load the decompose-tasks skill. Read ONLY the locked vNNN/ package.
-First run the Builder Check: flag only genuine Blocking ambiguities that pass
-the Bifurcation Gate (two incompatible implementations A vs B changing an
-external contract, schema, security boundary, or test + concrete error cost).
-Sort issues into Answered in Package, Local/Reversible Ruling, or Blocking
-(max 1 ranked batch of 5-7 items with recommended defaults).
+Read AGENTS.md, docs/handoff.md, docs/delegation.md, and load both
+design-qa-and-handoff (references/builder-check-gate.md and
+references/package-schemas.md) and decompose-tasks. Read ONLY the locked vNNN/
+package. First run the Builder Check: flag only genuine Blocking ambiguities
+that pass the Bifurcation Gate (two incompatible implementations A vs B
+changing an external contract, schema, security boundary, or test + concrete
+error cost). Sort issues into Answered in Package, Local/Reversible Ruling, or
+Blocking (max 1 ranked batch of 5-7 items with recommended defaults).
 When unblocked, write 06-tasks.json and tasks.md inside vNNN/ as vertical
 verifiable slices with explicit depends_on, consumes/produces, Reuse Map
 pointers, contract/ADR/acceptance refs, verify commands, and explicit

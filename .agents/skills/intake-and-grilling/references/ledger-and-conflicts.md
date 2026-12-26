@@ -1,0 +1,24 @@
+# Ledger and conflicts
+
+## Four buckets
+
+Keep IDs stable across rounds. Split a sentence that mixes current behavior with a desired guarantee into separate entries.
+
+| Heading in `ledger.md` | Entry |
+| --- | --- |
+| Observed Facts | `F-01` What the source establishes, with an exact file and line, contract revision or dated metric and window. Distinguish documented behavior from observed operation. |
+| Hard Constraints & Non-Goals | `C-01` Confirmed goal, flow rule, limit or obligation and its authority. `NG-01` Deliberately excluded outcome and trade-off. Link each to the affected journey. |
+| Reversible Assumptions | `A-01` **Default** in use, **Signpost** (observable event or threshold for revisiting it), **Hedging Seam** (how to change it cheaply). |
+| Blocking Unknowns | `U-01` Unanswered question, the specific decision it blocks and what evidence or Owner ruling would settle it. |
+
+**A-01** · **Default** — supervisors review overdue loans once each morning. **Signpost** — the first same-day reservation missed because a late return went unnoticed. **Hedging Seam** — check the same live overdue list at each shift change.
+
+If a wrong guess would break a promise, lose data or force a migration, keep the question open. A planned investigation supplies no answer. Close a blocker only when evidence settles it, the Owner rules or an accepted exclusion removes the dependency. Move the outcome to its proper bucket with the old ID as a cross-reference. Leave the open list empty when clear.
+
+## Contradictions
+
+Pause on a conflict. Cite the incompatible claims in one sentence and show the case that breaks them. Distinguish a change request from a dispute over today's facts. If the evidence is weak, name what would settle it.
+
+> The carrier can take longer than the promised checkout window, so we can't guarantee a pickup time before checkout ends. I recommend letting buyers leave with a pickup request pending, at the cost of a possible refusal later. We could instead keep checkout open until the carrier answers, at the risk of buyers giving up. Can we allow pending requests?
+
+Keep the conflict open under pressure to “just do both.” Record the Owner's ruling, accepted cost and **Reopen if** trigger. If a prior gate must change, require explicit reopening and a superseding ADR before resuming the affected work.
