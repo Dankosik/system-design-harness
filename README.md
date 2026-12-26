@@ -4,14 +4,16 @@
 
 ## Начало работы
 
-Откройте корень клонированного репозитория в Codex, Claude Code или Antigravity. Нужны Node.js 22+, npx, Make и локальный браузер. При первом запуске npx загружает готовые инструменты Excalidraw.
+Нужны Git, Node.js 22+, npx, Make и локальный браузер. При первом запуске npx загружает готовые инструменты Excalidraw.
 
 ```sh
+git clone https://github.com/Dankosik/system-design-harness.git
+cd system-design-harness
 make doctor
 make board
 ```
 
-Если вкладка не открылась, перейдите на [локальную доску](http://127.0.0.1:3000). После сессии остановите свой сервер через `make board-stop`. Перед заменой холста агент должен сохранить чужие изменения и согласовать замену.
+Откройте корень репозитория в Codex, Claude Code или Antigravity. Если вкладка не открылась, перейдите на [локальную доску](http://127.0.0.1:3000). После сессии остановите свой сервер через `make board-stop`. Перед заменой холста агент должен сохранить чужие изменения и согласовать замену.
 
 Все 29 навыков включены в [репозиторий](.agents/skills/). Если клиент не загружает инструкции автоматически, попросите его прочитать [AGENTS.md](AGENTS.md) и нужные локальные навыки. Для независимого ревью и пробной декомпозиции нужны отдельные контексты без истории автора. Если клиент их не поддерживает, результат останется черновиком.
 
@@ -36,3 +38,5 @@ make board
 ## Источники встроенных навыков
 
 В комплект входят десять навыков харнеса и навыки из [production-system-design](https://github.com/Dankosik/production-system-design), [decompose-tasks](https://github.com/Dankosik/decompose-tasks), [production-postgres](https://github.com/Dankosik/production-postgres) и [production-clickhouse](https://github.com/Dankosik/production-clickhouse).
+
+Харнес и включённые в него навыки распространяются по [лицензии MIT](LICENSE).
