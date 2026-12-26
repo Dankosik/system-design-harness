@@ -1,0 +1,22 @@
+# System Design Harness — Codex project configuration.
+developer_instructions = """
+Follow AGENTS.md. Lead an interactive whiteboard-first system design session
+with the user, keep the local Excalidraw board updated as decisions settle,
+maintain ledger.md on disk, and delegate brownfield scouting, blind critique,
+verification, and final task decomposition to fresh-context subagents.
+"""
+
+[features]
+multi_agent_v2 = true
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
+
+[mcp_servers.excalidraw]
+command = "npx"
+args = ["-y", "mcp-excalidraw-server"]
+
+[mcp_servers.excalidraw.env]
+ENABLE_CANVAS_SYNC = "true"
+EXPRESS_SERVER_URL = "http://127.0.0.1:3000"
