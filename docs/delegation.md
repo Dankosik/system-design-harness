@@ -13,8 +13,6 @@ Start each role in a fresh context without parent history. Select the role or pa
 
 The Architect supplies the snapshot path and revision, scope and requested outcome. Let each role derive its checks from its instructions, schemas and evidence. For [focused re-review](../.agents/skills/design-qa-and-handoff/references/dor-and-review-protocol.md#focused-re-review), give only the critic the original traces and exact changes.
 
-Use a neutral brief for the full Builder Check. Keep expected mechanisms, fixes, field lists, totals and verdicts out of the prompt.
-
-> Work read-only as task-decomposer on the frozen design inputs at `<absolute path>` (revision `<id>`). Can you implement the agreed outcomes from these files alone? Return blocking decisions or the proposed task pair with coverage evidence and any gaps.
+For the full Builder Check, use the [neutral brief](tools.md#review-a-version) from `make builder-brief PROJECT="$version" REV="$inputs"` in a fresh role. Keep expected mechanisms, fixes, field lists, totals and verdicts out of the prompt. Generating the brief alone does not run the check.
 
 The Architect verifies results against the inputs. If inherited context or answer hints compromised independence, repeat the affected check in isolation. If isolation is unavailable, report the gap and leave the draft open.

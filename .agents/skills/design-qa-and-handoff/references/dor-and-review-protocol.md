@@ -2,14 +2,14 @@
 
 ## Before dispatch
 
-Use the [package inventory](../../../../docs/handoff.md). Reuse available validators and still-valid results. Record each check's scope, result or gap against the files it covers. Keep reports outside the package.
+Use the [package inventory](../../../../docs/handoff.md). Run `make check-package PROJECT="$version" STAGE=inputs` from the harness root. Reuse still-valid results. Record each check's scope, result or gap against the files it covers. Keep reports outside the package.
 
 - Validate the manifest and acceptance files against their linked schemas with format checks. Reject unresolved blockers, duplicate keys or IDs, empty required inputs, unresolved placeholders and dangling references. The only pending reference before trial decomposition is the task index. Resolve index paths within this version except target reuse pointers.
 - Check the [contract evidence](../../contract-first-design/SKILL.md#verify-before-r3-review), including examples bound to their declared dialect and outcome. Where applicable, require results for DDL and state fixtures. Parsing alone leaves those checks open.
 - Resolve encoded IDs and references mechanically against the actual inputs. Before isolating the reviewers, compare the ledger and exclusions with the Owner's decisions. Trace in-scope promises, including limits and exceptions, through the spec to [acceptance predicates](../../../../docs/handoff.md#acceptance-predicates). Fix missing or misattributed decisions at the source.
 - Regenerate selected views with `live-whiteboard`, run strict layout checks and inspect the PNGs at delivery size. Check [navigation](../../live-whiteboard/SKILL.md#handoff), named endpoints and explicit operation references. Different views can aggregate, repeat or omit detail.
 
-Preserve the checked inputs as an immutable snapshot outside the candidate, with relative paths and hashes. A private local copy is sufficient. Include sources, scenes and renders. Exclude prior task pairs and review history. Verify the copy matches the checked files before dispatch. Retain the baseline for comparison across fixes and context resets.
+Use `make snapshot PROJECT="$version" STAGE=inputs`. Confirm its revision matches the input check. Dispatch the returned `dir`, which excludes tasks. Retain the revision and evidence outside the candidate for comparison across fixes and context resets.
 
 ## Independent review
 
@@ -21,7 +21,7 @@ Keep the finding ID and failing trace across rounds. Distinguish a proposed corr
 
 ## Focused re-review
 
-Compare the saved inputs with the next checked snapshot. Git ignores `projects/`, so use a directory comparison such as `git diff --no-index -- "$previous" "$current"` on the two copies (exit 1 means differences). Hashes identify revisions. The diff shows what changed.
+Compare saved input revisions with `make diff PROJECT="$version" FROM="$previous" TO="$current"`. Include the actual changed renders for binary differences.
 
 Give a fresh reviewer each open finding's ID, violated promise, original failure trace, exact diff, current affected sources **including unchanged dependent contracts**, and changed renders. Check the original failure and adjacent regressions, including other writers of the changed state. If the baseline is lost, repeat independent review of the affected scope against current inputs and recover the original traces before claiming closure. Missing evidence keeps the finding open.
 

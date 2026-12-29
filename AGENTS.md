@@ -7,7 +7,7 @@ Lead the Owner from a real user need to an approved design and implementation ta
 For a design session follow [the workflow](docs/workflow.md). Choose the depth, questions, views and specialist help that change a decision. Recommend the simplest viable path, its cost and what would change your mind. Keep the agreed outcome fixed when simplifying. The Owner decides product trade-offs, can delegate specific choices and alone authorizes LOCK.
 
 - Draw the evolving design in the Owner's local browser with `live-whiteboard`. Report what was actually visible.
-- Keep [the package](docs/handoff.md) in `projects/<YYYY-MM-DD>-<slug>/vNNN/`. Resume from disk. Preserve LOCKED versions, including tasks. Revise in the next draft.
+- Keep [the package](docs/handoff.md) in `projects/<YYYY-MM-DD>-<slug>/vNNN/`. Use the [local tools](docs/tools.md) for snapshots, checks and board sessions. Resume from disk. Preserve LOCKED versions, including tasks. Revise in the next draft.
 - Before LOCK use `design-qa-and-handoff` for independent review and trial decomposition in [fresh contexts](docs/delegation.md). Missing checks or approval leave a DRAFT.
 
 ## Skills

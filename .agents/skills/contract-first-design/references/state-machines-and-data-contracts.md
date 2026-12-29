@@ -32,6 +32,8 @@ For example, these two outcomes preserve the same state and revision. A check of
 
 ## Verify the surviving state
 
+For PostgreSQL use the [disposable fixture runner](../../../../docs/tools.md#postgresql-fixtures) on an authorized local Docker engine. Review all SQL first. For [transition fixtures](../../../../docs/tools.md#contract-checks), encode discriminating examples separately from the rows they exercise.
+
 Apply the delivered DDL and row fixtures in an isolated disposable instance of the target engine with the required prerequisites. Exercise a valid write from the agreed flow under its intended role and the nearest invalid case. Check which rule rejected it. For documents, compile the schema and validate each fixture, including relevant null, duplicate and range boundaries.
 
 Evaluate before/input/after fixtures for an allowed step and its nearest forbidden counterpart. Check the verdict, surviving state and monotone field, including what happens when two guards could match. For a migration, include dirty historical rows and verify their agreed conversion or rejection.

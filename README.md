@@ -10,22 +10,22 @@ The harness gives your agent [instructions](AGENTS.md) and [29 bundled skills](.
 
 ## Quick start
 
-You'll need a coding agent that can read local files and run commands, plus Git, Node.js 22 or later with `npx`, Make, and a local browser such as Chrome, Chromium, Edge, or Firefox.
+You'll need a coding agent that can read local files and run commands, plus Git, Node.js 22.19 or later with npm, Make, and a local browser such as Chrome, Chromium, Edge, or Firefox.
 
 ```sh
 git clone https://github.com/Dankosik/system-design-harness.git
 cd system-design-harness
+npm ci
 make doctor
-make board
 ```
 
-On first use, `npx` downloads the Excalidraw tools. Seeing `"running": false` before you start the board is normal.
+Seeing `"running": false` before you start the board is normal. The agent can open a dedicated board once your design has a project folder.
 
 1. Open the **cloned folder** as your agent's workspace. If your client skips repository instructions, ask it to read [AGENTS.md](AGENTS.md) first.
-2. Keep [the local board](http://127.0.0.1:3000) or the session URL your agent provides open beside your chat. Start with an empty canvas because the agent replaces the current view as it draws.
+2. Keep the board URL your agent provides open beside your chat. Start with an empty canvas because the agent replaces the current view as it draws.
 3. Paste the prompt below or describe your own project. You can use your preferred language.
 
-When you're done with the default board you started, run `make board-stop` from the harness root.
+Use the [local tools](docs/tools.md) to switch frames, browse the overview, compare design revisions and check a package. For a project board, use `make board-stop PROJECT=projects/<project>/v001` with your actual version path. The original shared board commands `make board` and `make board-stop` remain available without `PROJECT`.
 
 ## Example session
 
