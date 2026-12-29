@@ -8,17 +8,20 @@ On resume check the manifest, ledger, existing decisions and views. For an exist
 
 Use `intake-and-grilling` to establish the user journey, constraints and meaningful exclusions. Show the outside view on the board. Record [who decided what](../.agents/skills/intake-and-grilling/references/ledger-and-conflicts.md) while the exchange is available. Ask the Owner only for missing decisions or evidence you cannot get. Keep dependent choices open and continue independent work.
 
+If comparable products could reveal a simpler journey or a consequential choice, use `system-research` on that question. Treat differences as options for the Owner. Skip the search when the supplied facts settle the flow.
+
 ## R1 · Explore and design
 
 Show the smallest path from action to observable result on the board. Identify who can commit each effect and what the caller can rely on. Check simpler workflows and existing capabilities first. A clear fit needs only the deciding reason.
 
-Before adding variants, providers or recovery paths, use [solution exploration](../.agents/skills/system-design/references/compare.md) to identify what the simpler option cannot deliver. Use it also when alternatives or feasibility could change the decision. If simplification would drop a promised outcome, take that trade-off back to the Owner.
+Before committing to substantial custom work, use `system-research` to look for existing solutions and transferable patterns unless the evidence already settles the choice. Use [solution exploration](../.agents/skills/system-design/references/compare.md) to compare credible alternatives and test the need for extra variants, providers or recovery paths. If simplification would drop a promised outcome, take that trade-off back to the Owner.
 
 ## R2 · Follow the risk
 
 Challenge consequential decisions before other artifacts depend on them. Try to break the promise with the smallest useful trace, state table or example. A reversible local change may need only an example in R1.
 
 - For a payment or other consequential write, use `service-contract` to follow a lost reply through retry and recovery. Check overlapping attempts and what each recipient actually guarantees.
+- When a guarantee depends on external behavior or a disputed failure mode, use `system-research` to check the relevant contract, implementation or incident. Translate transferable failures into [acceptance predicates](handoff.md#acceptance-predicates).
 - For exposed consumers or data, plan coexistence and rollback.
 - For an expensive unresolved choice, use `architecture-review` on just that proposal. An early critique cannot stand in for review of the complete draft.
 

@@ -1,6 +1,6 @@
 # Solution exploration
 
-Before choosing components, check whether a simpler workflow, current capability, existing open-source project or managed service could meet the need. Research only credible contenders. Verify decisive features, costs and constraints against current primary evidence. Include the cost of operating, integrating or leaving a solution.
+Before choosing components, check whether a simpler workflow or current capability could meet the need. If a credible outside option or uncertain external guarantee could change the choice, invoke `system-research` for [evidence of fit](../../system-research/SKILL.md). Compare only viable options, including the cost of integrating, operating and leaving them.
 
 ## Is there still a choice?
 

@@ -4,7 +4,7 @@
 
 Open this repository in **Codex, Claude Code, or Antigravity** and describe what you want to build. Your agent asks about decisions that affect the design, sketches the system in Excalidraw as you talk, and records the trade-offs. You can stop at a sketch or take the design through independent review.
 
-The harness gives your agent [instructions](AGENTS.md) and [29 bundled skills](.agents/skills/). Design work happens here. Your application repository stays read-only.
+The harness gives your agent [instructions](AGENTS.md) and [30 bundled skills](.agents/skills/). Design work happens here. Your application repository stays read-only.
 
 [Quick start](#quick-start) · [Example session](#example-session) · [What you get](#what-you-get)
 
@@ -44,6 +44,12 @@ What if the database saves the order but the reply never reaches the partner? Th
 | Specify how to check it | Drop the first reply after the transaction commits. Retry and verify that the partner receives the original order ID and only one order exists. |
 
 You can challenge a decision as soon as you see it. Try asking *“What if the partner reuses the key with a different order?”*
+
+### Could we use something that already exists?
+
+> We run long exports and charge credits only after the customer can download the result. Before we build our own scheduler, check how comparable services handle retries and failed uploads. What could we reuse, and what would we still need to guarantee?
+
+The agent can use [system research](.agents/skills/system-research/SKILL.md) when outside evidence could change a decision. It checks sources through the tools your client provides. You can restrict it to supplied material. Expect the deciding evidence, its limits and what the team would still own. Unavailable sources leave the affected claim unverified.
 
 ### Working on an existing system?
 

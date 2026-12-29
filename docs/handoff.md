@@ -11,7 +11,7 @@ A new builder should understand the promise, settled decisions and verification 
 | `01-system-spec.md` | User-visible behavior (FR), invariants (INV), material limits and failure outcomes. Include existing behavior, revision and reuse points for changes. |
 | `02-architecture/` | Selected source views in `specs/`, editable Excalidraw scenes and matching PNGs in `frames/`. Link the delivered views from the spec by question and frame ID. |
 | `03-contracts/` | Applicable machine-readable interfaces, state rules, storage constraints and examples. Link to authoritative definitions instead of copying them. |
-| `04-adr/` | Decisions worth preserving. Give each an ID, scope, status, trade-off, verification and reason to revisit. |
+| `04-adr/` | Decisions worth preserving. Give each an ID, scope, status, trade-off, verification and reason to revisit. Link decisive [external evidence](../.agents/skills/intake-and-grilling/references/ledger-and-conflicts.md#external-evidence) by ledger ID. |
 | `05-verification/acceptance.json` | [Acceptance predicates](../schemas/acceptance.schema.json) with [observable outcomes](#acceptance-predicates). Keep `passes` false and record execution separately. |
 
 ## Acceptance predicates

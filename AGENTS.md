@@ -18,6 +18,7 @@ Use the relevant local skill by name when a question arises. If the client lacks
 | :--- | :--- |
 | Discovery, user flows, ledger and conflicts | `intake-and-grilling` |
 | Brownfield repo audit, As-Is/Reuse Map, seams, transitional migrations | `brownfield-discovery` |
+| External evidence that could change a design, comparable systems, ready-made solutions, patterns and failure reports | `system-research` (optional [research-scout](docs/delegation.md#external-research)) |
 | Live Excalidraw frames (`F1–F5`), `@excalidraw/cli` specs, PNG exports | `live-whiteboard` *(optional fine edits: `excalidraw-skill`)* |
 | OpenAPI, Protobuf, AsyncAPI, DDL, state tables, canonical payloads | `contract-first-design` |
 | Solution exploration, provider choices, technical feasibility, boundaries, consistency, caching, sharding, overload, recovery | `system-design` |
