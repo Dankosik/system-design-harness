@@ -24,9 +24,9 @@ Use the relevant local skill by name when a question arises. If the client lacks
 | Solution exploration, provider choices, technical feasibility, boundaries, consistency, caching, sharding, overload, recovery | `system-design` |
 | Lost replies, idempotency, sync vs async, consumers, outboxes, sagas | `service-contract` |
 | Threat modeling, trust boundaries, AuthZ/RLS, multi-tenancy, security oracles | `security-and-tenancy` |
-| Failure Model table, NALSD capacity/skew/cost, SLIs/SLOs, static stability | `operational-readiness` |
+| Failure Model, incident recovery, NALSD capacity/skew/cost, SLIs/SLOs, static stability | `operational-readiness` |
 | Web/mobile API edge, BFF, polling/SSE/WS catch-up, sessions, uploads, CDN | `client-and-realtime-edges` |
-| Production LLM/RAG/agent boundaries, evals, ACL retrieval, cost & safety | `ai-system-architecture` |
+| Model output quality, generated media, LLM/RAG/agent boundaries, evals, ACL retrieval, cost & safety | `ai-system-architecture` |
 | PostgreSQL schema, transactions, migrations, queries, jobs, review | `postgres-schema`, `postgres-transaction`, `postgres-migration`, `postgres-query`, `postgres-jobs`, `postgres-routines`, `postgres-performance`, `postgres-review` |
 | ClickHouse modeling, ingestion, queries, views, changes, performance, review | `clickhouse-model`, `clickhouse-ingest`, `clickhouse-query`, `clickhouse-views`, `clickhouse-change`, `clickhouse-performance`, `clickhouse-analytics-review` |
 | Candidate checks, review, task coverage and final approval | `design-qa-and-handoff` |

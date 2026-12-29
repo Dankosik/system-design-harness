@@ -30,6 +30,12 @@ dependency latency, client settings and agreed policy.
   how callers recognize it and when it ends. Otherwise fail closed on the unsafe
   action. State the concrete `MUST NOT` against silent loss or fabricated success.
 
+## From a support request to recovery
+
+For a high-cost failure, start with what the customer or on-call responder actually has. Follow that identifier through the authoritative records. Can an authorized responder distinguish a delayed result, a lost notification and an effect that never occurred? Identify missing evidence without assuming extra access to user data.
+
+Name the first safe intervention, the action that must wait for reconciliation, who may perform it and what confirms the customer can proceed. Check a repeated intervention after a lost reply. If two histories look identical but need different remedies, keep the decision open and say what observation would separate them.
+
 ## Blast radius and static stability
 
 Model loss of the largest failure domain the design claims to tolerate. Trace affected

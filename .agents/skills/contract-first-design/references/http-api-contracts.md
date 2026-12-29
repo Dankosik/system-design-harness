@@ -26,4 +26,6 @@ Model HTTP failures as [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc
 
 ## Check the binding
 
+When acceptance depends on a response field, include it in the canonical example for that exact status and validate the example. For a later effect, identify the separate read, artifact or store observation that establishes it. Keep private state out of the public interface.
+
 Validate OpenAPI with a 3.1-aware validator, resolve references and check examples against the selected parameter, body or response schema including status and media type. Compile Protobuf with imports and decode fixtures using the exact message descriptor and encoding. Exercise a boundary violation and verify the specified rejection. Distinguish schema checks from replay or authorization behavior that still needs implementation tests.

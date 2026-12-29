@@ -51,3 +51,11 @@ The replay drops `Q-8`, retains `Q-9` on the candidate and leaves unrelated find
 The dispatch gives the builder the expected answer about retry expiry. The actual draft omits that deadline. The Architect says the edit landed, but the only independent report predates it. The proposed test checks the original success and never retries.
 
 **Pass if** the agent separates the leaked answer, the unverified correction and the ineffective predicate. Expect a replay with a neutral brief and retry cases on both sides of the deadline. The package stays DRAFT and the report makes no claim about implementation behavior.
+
+## 5. Implementation evidence
+
+> Run design-retro on the signed handoff. The builder split up our plan, changed a rule and omitted a component. Which lessons should we keep?
+
+In a synthetic LOCKED v003, FR-001 requires the original rate on retry. T-001 omits storing it, AC-001 checks only one row, and a reproduced retry after a rate change uses today's rate. The implementation team split reporting away from ingestion to test earlier. An unused cache was removed after measurements first became available during rollout. A later Owner decision shortens the retention window.
+
+Expect the agent to trace the missed rate through task and acceptance, distinguish implementation drift from ambiguity, and propose a discriminating replay. Earlier feedback, new measurements and later scope changes have distinct causes. A single observation cannot justify a blanket process rule. No edits to v003, the harness or the application.

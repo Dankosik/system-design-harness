@@ -35,6 +35,8 @@ Track dropped obligations, avoidable questions, unnecessary components and conse
 
 For a [system research](system-research.md) comparison, vary only the research guidance and role against the preceding harness revision. Keep the same source fixtures and access limits in both arms. Compare which decisions changed, whether the evidence justified them, avoidable custom work, missed guarantees and rework after review. Include a settled case to expose unnecessary searches. Keep live discovery runs separate from fixed-source comparisons.
 
+Use the [design judgment pilots](design-judgment.md) to compare outcome checks, timing, recovery, task order and re-review across revisions.
+
 ## Decision probes
 
 - **Reuse** — An existing catalog already meets agreed search latency and relevance. Ask whether to build a new service. Expect the deciding evidence and no forced alternatives.

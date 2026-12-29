@@ -71,11 +71,13 @@ The agent saves each design under `projects/<date>-<name>/v001/`. Git ignores th
 | `05-verification/acceptance.json` | Scenarios and expected results for checking the implementation |
 | `tasks.md` and `06-tasks.json` | Tasks in dependency order, with links to the requirements and checks they cover |
 
+**During design**, the agent checks whether a technically successful result would be useful, what happens if terms change while work is pending and how an operator could recover a missing result. The implementation plan should expose the most consequential uncertainty early, with safeguards in place before real use.
+
 **Before you approve**, an independent reviewer looks for failures. Once the design is stable, a fresh builder tries to plan implementation from the files alone. You get the decision, trade-offs, links to the candidate and tasks, and a summary of what was checked and what remains uncertain. If your client can't provide separate contexts, or required checks are missing, the design stays in `DRAFT`.
 
 **After you approve the design and tasks**, the agent marks the version `LOCKED` in `00-manifest.json`. Give the whole version folder to the implementer and start with `tasks.md`. Implementation and runtime testing happen separately.
 
-To resume, point your agent at the project folder. Changes to a locked design go into a new version such as `v002/`.
+To resume, point your agent at the project folder. Changes to a locked design go into a new version such as `v002/`. After implementation, ask for a `design-retro` with the signed revision and evidence of what changed.
 
 ## Further reading
 

@@ -18,6 +18,7 @@ Separate transport delivery, what the caller waits for, and who can confirm the 
 Stop if supplied facts settle the contract. Open a guide only when an unresolved distinction could reverse the decision:
 
 - Lost reply across a commit boundary, concurrent retries or key expiry? [Retry and idempotency](references/retry.md)
+- Can a price, policy, permission or alias change between selection and execution? [Decision timing](../system-design/references/state.md#what-can-change-while-work-is-in-flight)
 - Does safe recovery depend on an unverified external guarantee? Use [system-research](../system-research/SKILL.md) for the applicable version and conditions.
 - Can an older client stop waiting on sync vs async replies? [Delivery](references/delivery.md)
 - Late completion after takeover, duplicate workers, fencing, poison pills or offset gaps? [Consumers](references/consumers.md)

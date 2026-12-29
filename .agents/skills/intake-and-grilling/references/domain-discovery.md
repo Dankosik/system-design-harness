@@ -4,6 +4,10 @@
 
 Trace the smallest release that carries one actor from a real trigger to a useful result. Include additional journeys when they expose a different obligation, such as the recipient actually collecting a reservation.
 
+What does the actor do next with the result? Try removing a proposed step or changing who does it. Keep a simpler process if it preserves the agreed outcome. Ask before changing anyone's obligations, including work shifted to the customer or support.
+
+Describe a technically successful result the actor would reject. Identify who can tell the difference, what they would inspect and what the system should do when quality is uncertain. Carry the distinction into acceptance. For example, a searchable document can open perfectly while its text index omits the very terms the reader needs.
+
 Tell each **Domain Story** with named roles, what they handle and whom they hand it to. Mark **Pivotal Events** in the past tense. Before each decision, name the **Read Model**, the information that actor must see to act. Mark disputed meanings, missing authority and uncertain outcomes as **Hotspots** at the event they affect.
 
 | Actor and Read Model | Action | Pivotal Event |

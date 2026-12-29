@@ -8,9 +8,9 @@ Split read-only investigation only when delegation is authorized and disjoint pr
 
 ## Independent review and alternatives
 
-Before locking a hard-to-reverse fork or testing a fixed proposal, run a single-pass read-only check in a **fresh context window** (no inherited history). Supply only the original task, immutable snapshot, contract, scope/permissions, primary sources, and raw observations or symptoms; omit author history, preferred design, diagnosis, self-review, and expected verdict. Pick only what fits:
+Before locking a hard-to-reverse fork or testing a fixed proposal, request a single read-only pass in a fresh context without inherited history, subject to delegation authority. Pass the original task, scope, permissions, primary sources and raw observations. Include the frozen proposal for critique. Omit author advocacy, diagnosis, self-review and expected verdicts.
 
-- **Unanchored alternative:** Propose a viable allocation under the same constraints (including keeping or simplifying the current path) with its decisive trace, cost, and breaking condition.
+- **Unanchored alternative** — Use the [original need and constraints](../../../../docs/delegation.md#independent-alternative) before revealing any candidate. Return a viable allocation, its decisive trace, cost and breaking condition. Keeping the current path is valid.
 - **Critic:** Test the disputed promise against the fixed proposal and return the smallest reachable violation or evidence limit ([architecture review](../../architecture-review/SKILL.md) covers a whole proposal).
 - **Selector:** Compare anonymous fixed candidates against the same observations; show what survives, what cannot be combined, and what remains unproven.
 

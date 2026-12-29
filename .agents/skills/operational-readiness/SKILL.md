@@ -18,12 +18,15 @@ drivers. Calculate capacity only where it could change the decision.
 For a focused question, use only the relevant guides and return that slice.
 
 - **Failure model, blast radius or F5** → [Check degradation and static stability](references/failure-model-and-degradation.md)
+- **A customer reports missing work** → [Trace the incident through recovery](references/failure-model-and-degradation.md#from-a-support-request-to-recovery)
 - **Capacity, skew or cost** → [Check one machine and the cost envelope](references/nalsd-capacity-and-cost.md)
 - **Journey SLOs, error budgets or alerts** → [Measure the promised outcome](references/slos-and-observability.md)
 
 Start from the ledger, F1 journeys, F2 IDs, contracts and available F4 traces.
 For brownfield changes, include the overlap period and effects on existing callers.
-Distinguish measurements, contractual limits, Owner requirements and assumptions.
+For each material number distinguish an Owner target, measured value,
+contractual bound, calculation or estimate. Preserve units, source and window.
+For calculations show the decisive inputs, uncertainty and limiting value.
 If a missing fact changes the recommendation, name the deciding measurement or
 Owner choice. Pause on a conflict with a confirmed decision.
 

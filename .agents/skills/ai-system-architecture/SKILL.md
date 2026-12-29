@@ -1,7 +1,7 @@
 ---
 name: ai-system-architecture
 description: >-
-  Design production LLM, RAG, and tool-using agent features in R1–R2.
+  Design production LLM, generated media, RAG and tool-using agent features in R1–R2.
   Use for single calls vs agent loops, permission-aware retrieval and
   citations, LLM tool approval, prompt injection, model or prompt evals,
   inference budgets and token streaming.
@@ -17,7 +17,7 @@ and specify how to test open claims without sending data or running live trials.
 Read the relevant guide before settling each open decision.
 
 - **Control** over the next step, tool authority or human approval → [Agent boundaries](references/agent-boundaries.md)
-- **Evals** for a new feature, model, prompt or pipeline change → [Golden datasets and release gates](references/release-gates.md)
+- **Evals** when valid output could still be unusable or the model, prompt or pipeline changes → [Golden datasets and release gates](references/release-gates.md)
 - **Retrieval** from changing or restricted sources, including citations → [RAG freshness and access](references/rag-freshness-and-acls.md)
 - **Runtime** metered calls, spend caps, fallback routes, streaming or background work → [Latency and spend](references/latency-and-spend.md)
 

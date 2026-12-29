@@ -18,6 +18,8 @@ A new builder should understand the promise, settled decisions and verification 
 
 For each consequential guarantee, try a plausible incorrect implementation against the same starting state and input. What observation would reject it? If both behaviors pass, change the fixture or expected result, or flag the gap. A priority rule needs an input where the choice changes an observable result. A deadline needs an observation at the promised destination.
 
+Identify the observer and the point at which the assertion can be checked. Match caller-visible fields to the declared response and status. Put internal assertions against the store or telemetry that exposes them. For a useful result, include the user's next action and an example where transport succeeds but that action fails.
+
 Use `trace_to` for the obligations and constrained fields the scenario actually exercises. Make the stimulus, required result and forbidden effects checkable. Give a reproducible command or explicit manual procedure. Identify any test or environment the implementer still has to build.
 
 ## Builder outputs
@@ -30,6 +32,6 @@ Check the surfaces the design actually touches.
 
 - **Effects** — Who can commit, what is atomic, what the caller sees after failure or retry, and how partial work recovers.
 - **Trust** — Authority at each crossing, isolation and denial including forbidden side effects. Include a successful control.
-- **Evolution** — Compatibility with existing readers, writers and data. For breaking changes cover transition, rollback limits and safe retirement.
-- **Operations** — Relevant load, resource and deployment bounds, observable degradation and recovery.
+- **Evolution** — Compatibility with existing readers, writers and data. For breaking changes cover transition, rollback limits and safe retirement. Trace a confirmed next change through affected contracts, writers, existing data and releases.
+- **Operations** — Relevant load, resource and deployment bounds, observable degradation and recovery. For costly failures, [follow a support request](../.agents/skills/operational-readiness/references/failure-model-and-degradation.md#from-a-support-request-to-recovery) to a verified resolution.
 - **Coverage** — Run the [candidate checks](../.agents/skills/design-qa-and-handoff/references/dor-and-review-protocol.md) and [builder check](../.agents/skills/design-qa-and-handoff/references/builder-check-gate.md) before sign-off.
