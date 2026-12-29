@@ -21,7 +21,7 @@ At the first divergence, show what each participant durably recorded, what it be
 
 - **Positive control:** Change only what should permit success, holding observer and conditions fixed (a blanket refusal passes a naive safety check).
 - **Guard deletion test:** Remove a decisive guard in thought. If no observation changes, look for another guard, an unreachable history, or a weak check; during rollback, note what still limits harm if that guard stays broken.
-- **Load-bearing check:** Within the requested scope (never overriding a narrowed scope), flag services, queues, caches, or coordination whose deletion breaks no stated requirement or measured limit.
+- **Load-bearing check:** Within the requested scope, apply the [deletion test](../system-design/references/compare.md#deletion-test) to infrastructure and supported variants. Flag an unapproved change to the promised outcome separately from a removable mechanism.
 - **Open-set check:** Flag deterministic rules, keyword lists, regexes, or denylists claiming a general guarantee over an open-ended domain or input axis—one valid unseen case outside the list is a reachable counterexample. Require a generalizing mechanism (data, config, library, or model) or a narrowed deterministic guarantee.
 
 ## Deep-dive guides (open only if unresolved)

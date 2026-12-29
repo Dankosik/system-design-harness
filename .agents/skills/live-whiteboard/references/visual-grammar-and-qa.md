@@ -19,7 +19,7 @@ Each frame answers one question at one abstraction level. A reader should be abl
 
 ## Browser check
 
-From a fresh, permitted scratch directory, run `npx -y mcp-excalidraw-server screenshot --renderer browser --out preview.png`. Inspect the title and changed elements. This verifies a connected browser's rendering. The Owner's current zoom and viewport remain unknown. If no browser can confirm the change, report the import result and leave display unverified. Keep previews out of the review set.
+From a fresh, permitted scratch directory, run `npx -y mcp-excalidraw-server --url "$board_url" screenshot --renderer browser --out preview.png` with the verified loopback URL. Inspect the title and changed elements. This verifies a connected browser's rendering. The Owner's current zoom and viewport remain unknown. If no browser can confirm the change, report the import result and leave display unverified. Keep previews out of the review set.
 
 ## Milestones and review images
 

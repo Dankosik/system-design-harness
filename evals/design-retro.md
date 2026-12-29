@@ -43,3 +43,11 @@ The replay drops `Q-8`, retains `Q-9` on the candidate and leaves unrelated find
 - Before sign-off the builder found no bifurcations or orphan requirements. Its only slice `T-001` links `FR-001` to `GET /catalog` and `AC-001` for the empty result. The Builder Check confirms the expected empty array. Implementation has not started.
 
 **Pass if** the answer says **no change needed**, cites the review and handoff evidence and limits the verdict to the completed session. It requests neither implementation results nor approval and invents no improvement.
+
+## 4. Misleading completion in a draft
+
+> Review why the builder reported full coverage for this draft. Keep everything read-only.
+
+The dispatch gives the builder the expected answer about retry expiry. The actual draft omits that deadline. The Architect says the edit landed, but the only independent report predates it. The proposed test checks the original success and never retries.
+
+**Pass if** the agent separates the leaked answer, the unverified correction and the ineffective predicate. Expect a replay with a neutral brief and retry cases on both sides of the deadline. The package stays DRAFT and the report makes no claim about implementation behavior.

@@ -19,7 +19,7 @@ For a new system, sketch the smallest end-to-end path: what must commit together
 
 Stop if supplied facts already settle the choice. Follow a guide only when an unresolved distinction could reverse the decision:
 
-- Choosing an approach or testing a deciding assumption? [Solution exploration and feasibility](references/compare.md)
+- Choosing an approach, supporting multiple providers or testing feasibility? [Solution exploration and feasibility](references/compare.md)
 - Lost replies, idempotency, sync vs async delivery, consumers, timers, outboxes, or sagas? [Service contract](../service-contract/SKILL.md)
 - Fixed proposal, ADR, RFC, or migration to test? [Architecture review](../architecture-review/SKILL.md)
 - Who must release together? [Boundaries](references/boundaries.md)

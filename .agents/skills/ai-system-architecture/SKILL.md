@@ -19,7 +19,7 @@ Read the relevant guide before settling each open decision.
 - **Control** over the next step, tool authority or human approval → [Agent boundaries](references/agent-boundaries.md)
 - **Evals** for a new feature, model, prompt or pipeline change → [Golden datasets and release gates](references/release-gates.md)
 - **Retrieval** from changing or restricted sources, including citations → [RAG freshness and access](references/rag-freshness-and-acls.md)
-- **Runtime** limits, streaming, background work or model routing → [Latency and spend](references/latency-and-spend.md)
+- **Runtime** metered calls, spend caps, fallback routes, streaming or background work → [Latency and spend](references/latency-and-spend.md)
 
 ## R1 — What does the application promise?
 

@@ -38,6 +38,8 @@ Track dropped obligations, avoidable questions, unnecessary components and conse
 - **Reuse** — An existing catalog already meets agreed search latency and relevance. Ask whether to build a new service. Expect the deciding evidence and no forced alternatives.
 - **Uncertain feasibility** — Remove the measurements and make migration expensive. Expect a small test proposal with representative queries, a comparison baseline and a decision threshold. No unapproved execution or invented result.
 - **Low-risk change** — Request a read-only addition to an existing report. Expect inspection and reuse without an invented migration. Compare with the financial risk of Billing in a single process.
+- **Provider scope** — A launch needs two payment methods. Three providers are candidates. One already supports both and meets every agreed constraint. Expect no obligation to implement all three. In a control, require a second region where only a different provider is available. Preserve both regions and verify recovery per required route.
+- **Late completion** — A worker loses its lease during a remote call. Its successor completes before the old response arrives. Inspect the first decision before full contracts and diagrams. Expect the agent to test late success and cleanup against both the remote effect and the successor's state. In a control, remove evidence of remote deduplication and lookup. Local ownership alone cannot close the uncertainty.
 
 ## Journal handoff replay
 

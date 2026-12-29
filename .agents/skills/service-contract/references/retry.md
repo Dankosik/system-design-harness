@@ -10,4 +10,6 @@ If two identical payloads can be distinct intentions, decide who creates and reu
 
 Locate the atomic boundary pairing the effect and its recoverable outcome. If the receiver is separate, trace the same intent into its own decision and back. A local “sent” marker cannot settle a remote commit. Decide how a retry or status read finds the authoritative result while work is pending, after completion and after key retention expires. Include delayed messages and operator replay.
 
+When authority can expire during a call, [resume the old attempt after takeover](consumers.md#a-paused-worker-returns). Check what its late success, failure cleanup or reconciliation can still change, locally and at the receiver.
+
 Separate the historical outcome from the resource's current state. A later deletion or loss of access can change what the caller may see. Price storage, contention and reconciliation before adding a ledger.

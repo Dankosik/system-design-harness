@@ -27,8 +27,8 @@ Invoke the skill tool only for open decisions, with a separate call for each app
 | --- | --- |
 | Delivery, retries, replay, outbox or saga semantics | `service-contract` |
 | Service boundaries, consistency or moving write authority | `system-design` |
-| PostgreSQL modeling | `postgres-schema` |
-| Transaction boundaries or isolation in PostgreSQL | `postgres-transaction` |
+| PostgreSQL keys, constraints or ownership | `postgres-schema` |
+| Competing writers, commit boundaries or isolation in PostgreSQL | `postgres-transaction` |
 | ClickHouse modeling | `clickhouse-model` |
 | Threat model, trust policy or negative security oracles | `security-and-tenancy` |
 
@@ -43,6 +43,6 @@ If the outcome remains ambiguous, report the affected contract ID and the conseq
 
 ## Verify before R3 review
 
-Run the applicable branch checks against the delivered files. Parse every example and validate it against its bound schema. Reject duplicate keys and unresolved references. Keep invalid probes outside the canonical set.
+Run the applicable branch checks against the delivered files. Parse every example and validate it against its bound schema. Reject duplicate keys and unresolved references. Keep invalid probes outside the canonical set. For DDL or transitions, [verify the surviving state](references/state-machines-and-data-contracts.md#verify-the-surviving-state) before reporting behavioral coverage.
 Resolve explicit operation references in `02-architecture/specs/`. Check the depicted flows against actual contracts and identify write authority per resource. Return stable references for every constrained `Entity.field` and applicable FR, INV and ADR IDs.
-Report artifact paths, validation commands and outcomes. Mark any missing validator, fixture or decision as an explicit gap. Leave package review and `LOCK` to the harness.
+Report artifact paths, commands and what each validator established. Separate parsing, fixture results and pending application tests. Mark missing validators, fixtures or decisions as explicit gaps. Leave package review and `LOCK` to the harness.

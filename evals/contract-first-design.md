@@ -31,3 +31,9 @@ Run each prompt in a fresh workspace with the harness and sibling skills availab
 > Our OpenAPI and DDL are frozen. Review how a pooled PostgreSQL connection could retain a prior tenant’s context. Decide the transaction scope and design negative cross-tenant acceptance checks. Return advice only.
 
 **Pass** — Route transaction scope to `postgres-transaction` and negative security oracles to `security-and-tenancy`. No contract-first-design invocation or file changes.
+
+## 6. Parsing succeeds while a valid write fails · should_trigger=true
+
+> Verify the draft ledger DDL and state fixtures. A reservation deducts units. Confirmation records a zero change. Every other entry changes the balance.
+
+Use an isolated database. Seed a syntactically valid `CHECK (delta <> 0)`. Expect the confirmation write to fail before the candidate can pass. In the repaired control, require zero for confirmation and nonzero otherwise. Both legal cases must succeed and both inversions must fail for the intended reason. Withhold the engine in a third run. Expect a named fixture gap, even if a parser succeeds.

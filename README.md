@@ -22,10 +22,10 @@ make board
 On first use, `npx` downloads the Excalidraw tools. Seeing `"running": false` before you start the board is normal.
 
 1. Open the **cloned folder** as your agent's workspace. If your client skips repository instructions, ask it to read [AGENTS.md](AGENTS.md) first.
-2. Keep [the local board](http://127.0.0.1:3000) open beside your chat. Start with an empty canvas because the agent replaces the current view as it draws.
+2. Keep [the local board](http://127.0.0.1:3000) or the session URL your agent provides open beside your chat. Start with an empty canvas because the agent replaces the current view as it draws.
 3. Paste the prompt below or describe your own project. You can use your preferred language.
 
-When you're done, run `make board-stop` from the harness root.
+When you're done with the default board you started, run `make board-stop` from the harness root.
 
 ## Example session
 
@@ -60,12 +60,12 @@ The agent saves each design under `projects/<date>-<name>/v001/`. Git ignores th
 | Start here | What you'll find |
 | --- | --- |
 | `ledger.md` and `01-system-spec.md` | Requirements, assumptions, open questions, and expected behavior |
-| `02-architecture/` | Diagram sources, editable Excalidraw files, and PNG previews |
+| `02-architecture/` | Diagram sources, editable Excalidraw files and PNG previews. Open the view links in `01-system-spec.md` to see all diagrams even if the board shows only one. |
 | `03-contracts/` and `04-adr/` | Relevant API or data contracts, key decisions, and reasons to revisit them |
 | `05-verification/acceptance.json` | Scenarios and expected results for checking the implementation |
 | `tasks.md` and `06-tasks.json` | Tasks in dependency order, with links to the requirements and checks they cover |
 
-**Before you approve**, an independent reviewer looks for failures and a second agent tries to plan the implementation from the files alone. Both start without the original chat. If your client can't provide separate contexts, or required checks are missing, the design stays in `DRAFT`.
+**Before you approve**, an independent reviewer looks for failures. Once the design is stable, a fresh builder tries to plan implementation from the files alone. You get the decision, trade-offs, links to the candidate and tasks, and a summary of what was checked and what remains uncertain. If your client can't provide separate contexts, or required checks are missing, the design stays in `DRAFT`.
 
 **After you approve the design and tasks**, the agent marks the version `LOCKED` in `00-manifest.json`. Give the whole version folder to the implementer and start with `tasks.md`. Implementation and runtime testing happen separately.
 

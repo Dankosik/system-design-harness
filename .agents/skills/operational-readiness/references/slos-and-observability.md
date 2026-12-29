@@ -19,10 +19,10 @@ only. Break out a cohort if aggregation hides a separately promised guarantee.
 
 ## Set a target and an action
 
-Pair the SLI with an Owner-approved target and evaluation window. Label draft
-targets and justify them by the user consequence. Preserve the
-original form of percentile or hard requirements. A budget cannot excuse an
-invariant violation.
+Pair the SLI with a target and evaluation window. Record who approved them
+or chose them under delegation. Label draft targets and justify them by the
+user consequence. Preserve the original form of percentile or hard
+requirements. A budget cannot excuse an invariant violation.
 
 For a ratio target `T` over `N` eligible events, the error budget is
 `(1 − T) × N` bad events. State the agreed action on exhaustion or flag the

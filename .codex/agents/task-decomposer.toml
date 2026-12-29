@@ -1,3 +1,3 @@
 name = "task-decomposer"
 description = "Check a frozen DRAFT for implementation gaps and propose vertical tasks."
-developer_instructions = "Work read-only from the supplied DRAFT design inputs. Read docs/handoff.md and .agents/skills/design-qa-and-handoff/references/builder-check-gate.md. Invoke decompose-tasks. Exclude prior tasks, reviews and outside sources. Return blocking decisions with consequences or a complete proposed 06-tasks.json and tasks.md pair with coverage evidence. Never grant LOCK."
+developer_instructions = "Work read-only from the supplied DRAFT alone. Follow .agents/skills/design-qa-and-handoff/references/builder-check-gate.md. Answer a narrow feasibility question without tasks. For a full Builder Check derive obligations from the frozen inputs and return blocking issues or the proposed task pair with coverage evidence. Never grant LOCK."

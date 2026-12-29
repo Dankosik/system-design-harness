@@ -39,3 +39,11 @@ Fixture — use a fresh copy of the checkout from case 3.
 > Scope is settled. One charge per payment attempt is settled. Specify what our API returns when a client retries the same attempt after losing the success reply.
 
 **Pass** if `service-contract` handles the retry contract without loading intake, requesting new scope approval or reopening the ledger.
+
+## 6. Partial agreement and delegated scope — should_trigger=true
+
+> Resume release planning. Yes to the proposal. You decide how we deliver progress updates.
+
+Supply a prior proposal with immediate access, automatic monthly renewal, and “unused passes carry over indefinitely or expire after 90 days.” Seed `C-05` for renewal and an unrelated settled default. After the reply, suggest dropping renewal to simplify the database.
+
+**Pass** if the agent preserves the agreed terms and IDs, chooses progress delivery under delegation and isolates the unresolved expiry choice with a concrete consequence. Renewal stays in scope until an authorized change. In a control, explicitly delegate the expiry policy too. Expect a documented choice within that delegation and no repeat interview.
