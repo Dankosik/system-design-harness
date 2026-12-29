@@ -33,6 +33,8 @@ Compare directly against the brief. Look for invented infrastructure in the jour
 
 Track dropped obligations, avoidable questions, unnecessary components and consequential errors. Record elapsed time and reported usage when available. For full runs inspect rendered diagrams, give the package alone to a fresh builder and check which product decisions still have to be guessed. A first turn cannot establish handoff quality.
 
+For a [system research](system-research.md) comparison, vary only the research guidance and role against the preceding harness revision. Keep the same source fixtures and access limits in both arms. Compare which decisions changed, whether the evidence justified them, avoidable custom work, missed guarantees and rework after review. Include a settled case to expose unnecessary searches. Keep live discovery runs separate from fixed-source comparisons.
+
 ## Decision probes
 
 - **Reuse** — An existing catalog already meets agreed search latency and relevance. Ask whether to build a new service. Expect the deciding evidence and no forced alternatives.

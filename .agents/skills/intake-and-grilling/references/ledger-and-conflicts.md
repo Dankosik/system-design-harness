@@ -13,6 +13,14 @@ Keep an ID tied to one meaning across rounds. Supersede changed decisions with a
 
 **A-01** · **Default** — supervisors review overdue loans once each morning. **Signpost** — the first same-day reservation missed because a late return went unnoticed. **Hedging Seam** — check the same live overdue list at each shift change.
 
+## External evidence
+
+Keep the facts that affect a choice. In an `F-` entry, state the bounded claim, [source and scope](../../system-research/references/evidence-quality.md) and the obligation or decision it informs. A similar system's behavior supplies evidence about that system only.
+
+The version must stand alone. Summarize the decisive fact inline. Link public sources with stable URLs and package files with version-local links. For private or local material outside the version, cite a safe title, revision and section as plain text. Leave machine paths and access-bearing URLs out.
+
+Record a reversible inference as an `A-` entry. If a missing fact could break the promise, keep a `U-` entry with the evidence needed. For a lasting trade-off, reference the fact IDs from the ADR and explain what transfers, what differs and when to revisit. Keep search logs and raw scout reports outside the package.
+
 ## What did the Owner settle?
 
 Record the decision and its source in terms a builder can use without the chat. Distinguish an explicit requirement, a choice made under a specific delegation and an architect's proposal. Apply “you decide” to the question it answers. A later deduction or new exclusion needs its own authority.

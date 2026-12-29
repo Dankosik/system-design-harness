@@ -19,6 +19,7 @@ At the first divergence, show what each participant durably recorded, what it be
 
 ## Test the evidence and the complexity
 
+- **External claims** — If the verdict depends on an outside guarantee, use `system-research` within the review's source limits. Check the applicable version and trace the disputed case through the proposal. Separate missing evidence from demonstrated failures.
 - **Positive control:** Change only what should permit success, holding observer and conditions fixed (a blanket refusal passes a naive safety check).
 - **Guard deletion test:** Remove a decisive guard in thought. If no observation changes, look for another guard, an unreachable history, or a weak check; during rollback, note what still limits harm if that guard stays broken.
 - **Load-bearing check:** Within the requested scope, apply the [deletion test](../system-design/references/compare.md#deletion-test) to infrastructure and supported variants. Flag an unapproved change to the promised outcome separately from a removable mechanism.

@@ -25,6 +25,7 @@ Invoke the skill tool only for open decisions, with a separate call for each app
 
 | Open decision | Skill |
 | --- | --- |
+| External contract version, provider semantics or compatibility evidence that could change the binding | `system-research` |
 | Delivery, retries, replay, outbox or saga semantics | `service-contract` |
 | Service boundaries, consistency or moving write authority | `system-design` |
 | PostgreSQL keys, constraints or ownership | `postgres-schema` |
