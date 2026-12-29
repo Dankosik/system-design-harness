@@ -26,6 +26,12 @@ Pair each package path and ID or section with a cited observation and its cost.
   to the Builder Check, diff or failing test. For ambiguity, show two incompatible observable outcomes the package permits.
   Check whether the predicate distinguishes those outcomes. Separate missing decisions from buried answers, implementation drift and later changes in scope.
 
+## After implementation
+
+Compare the signed intent with the actual change and its observed outcome. Look for consequential decisions the builder had to guess, unworkable contracts, discarded components, changes to task boundaries, invalidated estimates and checks that passed despite a defect. Follow the ones that changed cost or behavior.
+
+For each material divergence, locate the first stage where the deciding information was available. Distinguish an avoidable design miss from a justified discovery, changed scope or implementation error. Preserve the smallest redacted reproduction and a valid control in your proposal so the next run can test the lesson. Keep production data and speculative rules out.
+
 ## Choose the smallest effective fix
 
 Locate the earliest point that could have prevented the incident. Check what evidence was accessible,

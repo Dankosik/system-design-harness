@@ -11,6 +11,8 @@ When the stated domain is open-ended (unseen tenants, product verticals, regions
 
 ## Test the guarantee against the mechanism
 
+Walk a confirmed change through the current design. Which data, callers, contracts and releases move together? Include existing records and in-flight work. Compare the smallest direct edit with the cost of maintaining an extension point. A future possibility alone cannot justify building it now.
+
 Name one valid unseen case within the stated domain (a new vertical, phrasing, or tenant schema) that is absent from today's examples. If a deterministic rule can satisfy the claimed promise only by enumerating an open set, the guarantee and constraints conflict. Surface that trade-off instead of building a brittle heuristic: move the semantic step to a generalizing mechanism, or narrow the deterministic guarantee to the closed invariant code can genuinely enforce.
 
 Give each normalization or classification rule one owner—see [boundaries](boundaries.md)—so sibling services do not grow divergent word lists or competing parsers.

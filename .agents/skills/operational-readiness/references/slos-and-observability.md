@@ -34,6 +34,11 @@ breach the objective even if every submission returned HTTP 202 immediately.
 
 ## Alert only when someone can act
 
+For a preventive alert, work backward from the promised result. Include the
+worst allowed detection interval, notification delay, response and remaining
+work. Trace an accepted operation that leaves the queue immediately and then
+stalls. If the signal can only confirm a miss, identify it as diagnostic.
+
 Give each alert a condition and window, affected journey, responder, first safe
 action and recovery signal. Page for urgent, actionable harm. Ticket slower risks.
 
@@ -53,8 +58,8 @@ action and recovery signal. Page for urgent, actionable harm. Ticket slower risk
   at the implicated service and USE (utilization, saturation, errors) on the
   constrained resource.
 
-Example — for the five-minute export promise, suppose a stalled worker needs
-two minutes from detection to delivery. If work is pending and completions stop,
-page the export operator by age three minutes, allowing for polling delay.
-Pause competing bulk jobs if they occupy the pool. Verify that the affected
-exports become downloadable and new work again meets its deadline.
+For example, if restoration takes two minutes after notification and delivery
+is due by minute five, the operator needs the page by minute three. With up to
+30 seconds for detection and notification, the signal must become observable
+by 2:30. Check the affected exports become downloadable and new work again
+meets its deadline.

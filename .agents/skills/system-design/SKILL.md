@@ -19,12 +19,14 @@ For a new system, sketch the smallest end-to-end path: what must commit together
 
 Stop if supplied facts already settle the choice. Follow a guide only when an unresolved distinction could reverse the decision:
 
+- What would establish or disprove a claimed limit, outcome or objective? [Guarantees and evidence](references/guarantees.md)
 - Choosing an approach, supporting multiple providers or testing feasibility? [Solution exploration and feasibility](references/compare.md)
 - Could an external implementation, pattern or incident change the decision? Use [system-research](../system-research/SKILL.md).
 - Lost replies, idempotency, sync vs async delivery, consumers, timers, outboxes, or sagas? [Service contract](../service-contract/SKILL.md)
 - Fixed proposal, ADR, RFC, or migration to test? [Architecture review](../architecture-review/SKILL.md)
 - Who must release together? [Boundaries](references/boundaries.md)
-- Must code ship for new tenants, verticals, schemas, or phrasing? [Variation and mechanisms](references/variation.md)
+- What must change together for new tenants, verticals, schemas or phrasing? [Variation and mechanisms](references/variation.md)
+- Can terms or authority change in flight? [Decision timing](references/state.md#what-can-change-while-work-is-in-flight)
 - Write races, write skew, or read freshness? [Consistency](references/state.md)
 - Can we reuse this value safely? [Caching](references/cache.md)
 - Where does the hottest key land? [Storage and partitioning](references/partitioning.md)

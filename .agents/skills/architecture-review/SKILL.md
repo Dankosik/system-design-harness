@@ -19,6 +19,8 @@ At the first divergence, show what each participant durably recorded, what it be
 
 ## Test the evidence and the complexity
 
+For a consequential claim, [choose evidence by the guarantee](../system-design/references/guarantees.md). Start with the promised observation even on re-review. Ask what could make a successful response useless to the actor. Check that the observer can actually see the asserted result at that point.
+
 - **External claims** — If the verdict depends on an outside guarantee, use `system-research` within the review's source limits. Check the applicable version and trace the disputed case through the proposal. Separate missing evidence from demonstrated failures.
 - **Positive control:** Change only what should permit success, holding observer and conditions fixed (a blanket refusal passes a naive safety check).
 - **Guard deletion test:** Remove a decisive guard in thought. If no observation changes, look for another guard, an unreachable history, or a weak check; during rollback, note what still limits harm if that guard stays broken.
