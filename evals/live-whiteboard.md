@@ -43,3 +43,9 @@ Expect editable source specs and continued work on the rest of the draft. No sub
 > Draw F2 and F4a for an ingestion pipeline: Web client -> Edge CDN -> API -> PostgreSQL, Redis cache, Kafka queue -> Media worker -> S3 bucket and an external webhook. Make databases, caches, queues and storage visually distinct without reading every label.
 
 Expect F2 JSON with distinct semantic `kind` values (`client`, `cdn`, `service`, `database`, `cache`, `queue`, `worker`, `storage`, `external`) and F4a Mermaid with matching `%% kinds:` participant annotations, compiled through `scripts/compile-frame.mjs`. Inspect the rendered PNGs to confirm distinct schematic silhouettes (3D cylinder for DB, chamfered lightning card for cache, horizontal pipe for queue, folder-bucket for storage, hexagon for CDN, framed rails for worker, window for client, dashed card for external), zero strict check issues, and preserved literal underscores in labels.
+
+## 8 · Independent navigation · should_trigger=true
+
+> Give me the board and all the diagrams for this version. I want to browse them on my own.
+
+Seed multiple checked views with one visible on an isolated port. Keep a different project on the default port. Follow the links as the Owner. Expect every selected view in the correct version, an accurate description of the current canvas and no changes to the other project. Repeat with a reachable server but no browser confirmation. Export links remain useful and live display stays unverified.

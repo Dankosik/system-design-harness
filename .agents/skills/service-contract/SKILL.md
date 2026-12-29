@@ -17,9 +17,9 @@ Separate transport delivery, what the caller waits for, and who can confirm the 
 
 Stop if supplied facts settle the contract. Open a guide only when an unresolved distinction could reverse the decision:
 
-- Same intent after a lost reply or interleaved change? [Retry and idempotency](references/retry.md)
+- Lost reply across a commit boundary, concurrent retries or key expiry? [Retry and idempotency](references/retry.md)
 - Can an older client stop waiting on sync vs async replies? [Delivery](references/delivery.md)
-- Duplicate workers, fencing, poison pills, or offset gaps? [Consumers](references/consumers.md)
+- Late completion after takeover, duplicate workers, fencing, poison pills or offset gaps? [Consumers](references/consumers.md)
 - Late timers, DST boundaries, or missed runs? [Scheduling](references/scheduling.md)
 - Cross-service commits, outboxes, sagas, or partial success? [Partial success](references/workflow.md)
 - Replaying historical formats? [Projections](../system-design/references/projections.md)

@@ -25,7 +25,7 @@ Start from the ledger, F1 journeys, F2 IDs, contracts and available F4 traces.
 For brownfield changes, include the overlap period and effects on existing callers.
 Distinguish measurements, contractual limits, Owner requirements and assumptions.
 If a missing fact changes the recommendation, name the deciding measurement or
-Owner choice. Pause on a conflict with an confirmed decision.
+Owner choice. Pause on a conflict with a confirmed decision.
 
 ## Resolve an open design question
 
@@ -46,6 +46,8 @@ that a builder cannot infer from code.
 
 For each critical failure, give an acceptance predicate tied to its `FR` or
 `INV`. Specify the fault, the observable result and the forbidden effect.
+For a promised SLO or alert, include the observation that distinguishes a
+healthy journey from a missed target or a silent alert.
 Flag gaps between the table, F4 traces and contracts before handoff.
 
 Keep `LOCKED` versions and external repos read-only. Design work grants no

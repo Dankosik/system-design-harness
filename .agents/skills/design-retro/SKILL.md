@@ -12,26 +12,26 @@ Return a concise proposal in chat only. Keep the harness, locked packages and ex
 ## Establish what happened
 
 Identify the exact `projects/<date>-<slug>/vNNN/` and check `00-manifest.json` for status and lock time.
-Match reports to the revision each reviewer or builder saw. Separate R3 issues fixed before `LOCK` from gaps that survived it.
+Match reports to the revision each reviewer or builder saw. Check the actual dispatch for inherited answers. Separate fixes awaiting verification, independently closed findings and gaps that survived `LOCK`.
 If evidence is missing, mark affected conclusions unverified. Ask only for sources that would change the decision.
 
 Check the decisions at risk against `docs/workflow.md` and `docs/handoff.md`.
 Pair each package path and ID or section with a cited observation and its cost.
 
+- **Decision** — Compare the recorded obligation or exclusion with the original choice and scope of delegation. Trace any added requirement to the work it caused.
 - **Review** — Check the critic’s failure trace against the candidate and any verifier ruling.
   For a false positive, cite the fact that defeats the trace and any rework it caused.
-- **Excalidraw** — Inspect the rendered PNG and legend against the frame spec. Identify what a reader misread
-  or could not see. A passing structural check cannot establish legibility.
+- **Excalidraw** — Inspect the rendered PNG and legend against the frame spec. For a visibility complaint, check which frames the Owner could actually reach from the board or linked views.
 - **Decomposition or implementation** — Trace the invariant through its contract, task and acceptance predicate
   to the Builder Check, diff or failing test. For ambiguity, show two incompatible observable outcomes the package permits.
-  Distinguish missing decisions from buried answers, implementation drift and later changes in scope.
+  Check whether the predicate distinguishes those outcomes. Separate missing decisions from buried answers, implementation drift and later changes in scope.
 
 ## Choose the smallest effective fix
 
 Locate the earliest point that could have prevented the incident. Check what evidence was accessible,
 which checks actually ran and whether the current harness already covers the failure.
 
-- **Project only** — Route a design correction to the next `vNNN` for Owner decision. Keep local coding errors downstream.
+- **Project only** — Recommend corrections in the active DRAFT or the next version after LOCK. Keep local coding errors downstream.
 - **Environment first** — Prefer restoring missing inputs, wiring an existing check or tightening the contract or schema.
 - **Recurring failure** — Two independent incidents with the same cause justify a reusable rule.
   Count repeated comments on one incident only once. Prefer a deterministic test or lint rule.

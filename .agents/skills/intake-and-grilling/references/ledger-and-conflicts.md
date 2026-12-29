@@ -2,18 +2,24 @@
 
 ## Four buckets
 
-Keep IDs stable across rounds. Split a sentence that mixes current behavior with a desired guarantee into separate entries.
+Keep an ID tied to one meaning across rounds. Supersede changed decisions with a linked entry. Split current behavior from desired guarantees.
 
 | Heading in `ledger.md` | Entry |
 | --- | --- |
 | Observed Facts | `F-01` What the source establishes, with an exact file and line, contract revision or dated metric and window. Distinguish documented behavior from observed operation. |
-| Hard Constraints & Non-Goals | `C-01` Confirmed goal, flow rule, limit or obligation and its authority. `NG-01` Deliberately excluded outcome and trade-off. Link each to its journey. As the spec takes shape, point each commitment to the relevant FR, INV or ADR. Keep excluded commitments linked to the Owner’s decision. |
+| Hard Constraints & Non-Goals | `C-01` Confirmed goal, flow rule, limit or obligation and its authority. `NG-01` Deliberately excluded outcome, trade-off and Owner decision. Link each to its journey and each commitment to the relevant FR, INV or ADR. |
 | Reversible Assumptions | `A-01` **Default** in use, **Signpost** (observable event or threshold for revisiting it), **Hedging Seam** (how to change it cheaply). |
 | Blocking Unknowns | `U-01` Unanswered question, the specific decision it blocks and what evidence or Owner ruling would settle it. |
 
 **A-01** · **Default** — supervisors review overdue loans once each morning. **Signpost** — the first same-day reservation missed because a late return went unnoticed. **Hedging Seam** — check the same live overdue list at each shift change.
 
-If a wrong guess would break a promise, lose data or force a migration, keep the question open. A planned investigation supplies no answer. Close a blocker only when evidence settles it, the Owner rules or an accepted exclusion removes the dependency. Move the outcome to its proper bucket with the old ID as a cross-reference. Leave the open list empty when clear.
+## What did the Owner settle?
+
+Record the decision and its source in terms a builder can use without the chat. Distinguish an explicit requirement, a choice made under a specific delegation and an architect's proposal. Apply “you decide” to the question it answers. A later deduction or new exclusion needs its own authority.
+
+Agreement settles only the unambiguous parts of a proposal. If alternatives remain, use a [distinguishing example](domain-discovery.md#example-mapping) to resolve a consequential difference. Keep harmless, reversible details as defaults.
+
+If a wrong guess would break a promise, lose data or force a migration, keep the question open. A planned investigation supplies no answer. Close a blocker only when evidence settles it, an authorized decision resolves it or an accepted exclusion removes the dependency. Move the outcome to its proper bucket with the old ID as a cross-reference. Leave the open list empty when clear.
 
 ## Contradictions
 

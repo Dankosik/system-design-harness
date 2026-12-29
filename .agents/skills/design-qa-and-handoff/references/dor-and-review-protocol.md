@@ -2,11 +2,14 @@
 
 ## Before dispatch
 
-Use the [package inventory](../../../../docs/handoff.md). Capture paths and hashes of the design inputs. Keep reports outside that set.
+Use the [package inventory](../../../../docs/handoff.md). Run `make check-package PROJECT="$version" STAGE=inputs` from the harness root. Reuse still-valid results. Record each check's scope, result or gap against the files it covers. Keep reports outside the package.
 
 - Validate the manifest and acceptance files against their linked schemas with format checks. Reject unresolved blockers, duplicate keys or IDs, empty required inputs, unresolved placeholders and dangling references. The only pending reference before trial decomposition is the task index. Resolve index paths within this version except target reuse pointers.
-- Parse contracts and validate examples against the declared dialect and outcome. Check declared IDs and references mechanically where encoded. Trace each Owner commitment in the ledger to its disposition. Check the actual meaning, including limits and exceptions.
-- Regenerate selected views with `live-whiteboard`, run strict layout checks and inspect the PNGs at delivery size. Check named endpoints and explicit operation references. Different views can aggregate, repeat or omit detail.
+- Check the [contract evidence](../../contract-first-design/SKILL.md#verify-before-r3-review), including examples bound to their declared dialect and outcome. Where applicable, require results for DDL and state fixtures. Parsing alone leaves those checks open.
+- Resolve encoded IDs and references mechanically against the actual inputs. Before isolating the reviewers, compare the ledger and exclusions with the Owner's decisions. Trace in-scope promises, including limits and exceptions, through the spec to [acceptance predicates](../../../../docs/handoff.md#acceptance-predicates). Fix missing or misattributed decisions at the source.
+- Regenerate selected views with `live-whiteboard`, run strict layout checks and inspect the PNGs at delivery size. Check [navigation](../../live-whiteboard/SKILL.md#handoff), named endpoints and explicit operation references. Different views can aggregate, repeat or omit detail.
+
+Use `make snapshot PROJECT="$version" STAGE=inputs`. Confirm its revision matches the input check. Dispatch the returned `dir`, which excludes tasks. Retain the revision and evidence outside the candidate for comparison across fixes and context resets.
 
 ## Independent review
 
@@ -14,8 +17,12 @@ Give the critic the frozen inputs including sources, legend and renders. Have it
 
 Block on a reachable violation of a required promise or missing evidence needed to decide it. Dismiss invented scope and already mitigated cases with evidence. Use an independent verifier for material disputes when useful. Report lesser issues separately.
 
+Keep the finding ID and failing trace across rounds. Distinguish a proposed correction, an applied change awaiting verification and an independently confirmed resolution in progress reports. Close a blocker only when independent evidence on the current revision defeats the trace or the Owner explicitly changes the promise and the revised design passes review.
+
 ## Focused re-review
 
-Give a fresh reviewer each open finding's ID, violated promise, original failure trace, exact diff, current affected sources **including unchanged dependent contracts**, and changed renders. Limit the question to the fix and adjacent regressions. Reproduce the reasoning against the new snapshot. Missing evidence keeps the finding open.
+Compare saved input revisions with `make diff PROJECT="$version" FROM="$previous" TO="$current"`. Include the actual changed renders for binary differences.
+
+Give a fresh reviewer each open finding's ID, violated promise, original failure trace, exact diff, current affected sources **including unchanged dependent contracts**, and changed renders. Check the original failure and adjacent regressions, including other writers of the changed state. If the baseline is lost, repeat independent review of the affected scope against current inputs and recover the original traces before claiming closure. Missing evidence keeps the finding open.
 
 Escalate a stalled dispute to the Owner with the smallest decision or evidence needed. Never auto-approve a blocked draft.
